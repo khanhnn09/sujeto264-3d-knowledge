@@ -2,9 +2,9 @@
   "plugin": "sujeto264-3d-knowledge",
   "version": "1.0.0",
   "repository": "https://github.com/khanhnn09/sujeto264-3d-knowledge",
-  "updated_utc": "2026-12-03T03:38:08Z",
+  "updated_utc": "2026-12-03T04:52:26Z",
   "file_count": 19,
-  "total_kb": 280.2,
+  "total_kb": 280.56,
   "files": [
     {
       "path": ".gitignore",
@@ -23,8 +23,8 @@
     },
     {
       "path": "references/CHANNEL.md",
-      "bytes": 7089,
-      "sha256": "c3a83e088e24ea964109f7af201968b6643f3776d6a6c0379f27b7d0a5cb5d3c"
+      "bytes": 7460,
+      "sha256": "0bdea8b8eef0f51fb272df8c80d3f943a97a766baa5c0c6b3930bdc0b3172983"
     },
     {
       "path": "references/QUY-TRINH-SAN-XUAT.md",
