@@ -1,0 +1,12 @@
+{
+  "name": "sujeto264-3d-knowledge",
+  "displayName": "Sujeto 264 3D Knowledge (@Sujeto264)",
+  "version": "1.0.0",
+  "description": "Gói kiến thức chuẩn Kênh 3 @Sujeto264 Cel-3D: quy trình dẫn truyện 5 tầng A->E (8-20 phút / 72 shot), lọc EDSA Đô-la Xanh, âm thanh IndexTTS + SFX sạch 0 tiếng è nền, tiếp xúc tay-đạo cụ 1:1, lộ trình 15 tập, bộ mẫu Tập 01 v5 và công cụ đồng bộ 1 lệnh lên GitHub sang máy chủ.",
+  "repository": "https://github.com/khanhnn09/sujeto264-3d-knowledge",
+  "suggestedPrompts": [
+    "Làm tập tiếp theo kênh @Sujeto264 chuẩn Cel-3D 8-20 phút theo lộ trình",
+    "Đồng bộ bản cập nhật kiến thức @Sujeto264 lên GitHub (sync_knowledge.py push)",
+    "Cập nhật kiến thức @Sujeto264 mới nhất về máy chủ (sync_knowledge.py pull)"
+  ]
+}

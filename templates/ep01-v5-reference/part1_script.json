@@ -1,0 +1,506 @@
+[
+  {
+    "id": 1,
+    "stage": 1,
+    "day": 8,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Esta simulación médica muestra el reloj en doscientas sesenta y cuatro horas sin dormir: tus ojos siguen abiertos, pero media mente ya se apagó.",
+    "vi_lines": [
+      "Trong mô phỏng y khoa 3D này, đồng hồ điểm 264 giờ không ngủ:",
+      "mắt bạn vẫn mở to, nhưng một nửa bộ não đã tự tắt nguồn."
+    ]
+  },
+  {
+    "id": 2,
+    "stage": 1,
+    "day": 4,
+    "speaker": "narrador",
+    "emotion": "surprised",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "No cierras los párpados, pero tu cerebro baja el interruptor durante tres segundos seguidos justo frente al médico.",
+    "vi_lines": [
+      "Bạn không hề nhắm mắt, vậy mà não lại tự sập cầu dao",
+      "trong đúng 3 giây liên tiếp ngay trước mặt bác sĩ."
+    ]
+  },
+  {
+    "id": 3,
+    "stage": 1,
+    "day": 6,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Al sexto día la penumbra convierte un simple perchero en una sombra alargada, hasta que la luz real devuelve su forma normal.",
+    "vi_lines": [
+      "Đến ngày thứ 6, bóng tối biến chiếc móc áo bình thường",
+      "thành bóng người cao lêu nghêu cho tới khi đèn bật sáng."
+    ]
+  },
+  {
+    "id": 4,
+    "stage": 1,
+    "day": 7,
+    "speaker": "narrador",
+    "emotion": "afraid",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Al séptimo día cuentas hacia atrás, te detienes en sesenta y cinco y los recuerdos recientes desaparecen por completo.",
+    "vi_lines": [
+      "Sang ngày thứ 7, đang đếm ngược tới số 65 thì bạn khựng lại:",
+      "ký ức vài giây trước bỗng bị xóa sạch như chưa từng tồn tại."
+    ]
+  },
+  {
+    "id": 5,
+    "stage": 1,
+    "day": 11,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Este recorrido clínico explica casos reales documentados y por qué ninguna persona debe privarse del sueño.",
+    "vi_lines": [
+      "Mô phỏng y khoa này giải mã những ca có thật ngoài đời,",
+      "cho thấy vì sao không ai nên tự thức trắng nhiều ngày."
+    ]
+  },
+  {
+    "id": 6,
+    "stage": 1,
+    "day": 1,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Cómo cambia tu cuerpo hora tras hora en el lugar de Sujeto doscientos sesenta y cuatro? Volvamos al segundo cero.",
+    "vi_lines": [
+      "Cơ thể bạn biến đổi từng giờ ra sao nếu bước vào ghế S-264?",
+      "Hãy tua ngược về giây 00:00 — khi mọi thứ còn bình thường."
+    ]
+  },
+  {
+    "id": 7,
+    "stage": 1,
+    "day": 1,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Día uno en la sala limpia: estás sentado con calma frente a la mesa de madera, sin imaginar cuánto va a cambiar tu rostro pronto.",
+    "vi_lines": [
+      "Ngày 1 trong phòng sáng sạch: bạn ngồi tỉnh táo trước bàn gỗ,",
+      "chưa hề hay biết gương mặt mình sắp thay đổi thế nào trong 11 ngày."
+    ]
+  },
+  {
+    "id": 8,
+    "stage": 1,
+    "day": 1,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "El médico presiona el cronómetro mecánico en cero y el primer tic tac marca el inicio de una observación clínica continua sin descanso.",
+    "vi_lines": [
+      "Bác sĩ bấm chiếc đồng hồ cơ về mốc 00:00.",
+      "Tiếng kim giây bắt đầu đo chặng đường 264 giờ không chợp mắt."
+    ]
+  },
+  {
+    "id": 9,
+    "stage": 1,
+    "day": 1,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "En esta hora cero tus manos permanecen firmes, tu pulso marca un ritmo tranquilo y tus pupilas reaccionan al instante ante cualquier estímulo.",
+    "vi_lines": [
+      "Ở giờ số 0 này, đôi tay bạn vững vàng, nhịp tim êm ả",
+      "và đồng tử phản xạ tức thì trước mọi tín hiệu ánh sáng."
+    ]
+  },
+  {
+    "id": 10,
+    "stage": 1,
+    "day": 1,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "La regla de esta simulación es sencilla: nada de café ni estimulantes, solo el paso de cada hora frente a las pruebas del equipo médico.",
+    "vi_lines": [
+      "Quy tắc mô phỏng rất rõ: không cà phê hay chất kích thích,",
+      "chỉ có bạn cùng các bài kiểm tra liên tiếp qua từng ngày."
+    ]
+  },
+  {
+    "id": 11,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Veinticuatro horas después tu rostro empieza a ceder ligeramente y el médico desliza un libro abierto sobre la mesa: aquí llega el primer fallo.",
+    "vi_lines": [
+      "Sau 24 giờ, cơ mặt bạn bắt đầu chùng xuống; bác sĩ đẩy sách tới,",
+      "và dấu hiệu mất tập trung đầu tiên lập tức lộ rõ trên trang giấy."
+    ]
+  },
+  {
+    "id": 12,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "melancholic",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Intentas leer una línea seguida hasta el punto final, pero las letras impresas bailan y pierden nitidez cada vez que bajan tus párpados.",
+    "vi_lines": [
+      "Bạn cố đọc hết một câu trọn vẹn, nhưng từng hàng chữ cứ nhòe đi",
+      "theo mỗi nhịp chớp mắt ngày càng nặng trịch như đeo chì."
+    ]
+  },
+  {
+    "id": 13,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Dentro del cráneo cae una nieve gris de adenosina, el químico del cansancio, tapando los interruptores de vigilia y frenando tus chispas eléctricas.",
+    "vi_lines": [
+      "Bên trong hộp sọ, bụi xám adenosine rơi dày như tuyết,",
+      "bám kín các công tắc tỉnh táo làm xung điện truyền chậm hẳn lại."
+    ]
+  },
+  {
+    "id": 14,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "La linterna clínica ilumina tu pupila cansada; esa luz gira veinticuatro horas en el reloj y termina empujando la presión hacia la zona roja.",
+    "vi_lines": [
+      "Ánh đèn pin soi đồng tử mỏi mệt nối liền sang mặt đồng hồ",
+      "quay tròn 24 giờ, đẩy kim đo huyết áp vọt dần sang vùng đỏ."
+    ]
+  },
+  {
+    "id": 15,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "melancholic",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Cuando el médico te pide apilar cinco bloques de madera simples, tus dedos tiemblan al rozar la cima y la torre entera se viene abajo.",
+    "vi_lines": [
+      "Khi bác sĩ yêu cầu xếp 5 khối gỗ đơn giản, tay bạn run nhẹ",
+      "khi chạm vào đỉnh tháp làm cả chồng gỗ đổ sụp ngay trước mặt."
+    ]
+  },
+  {
+    "id": 16,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Esto ocurrió de verdad en mil novecientos sesenta y cuatro cuando un estudiante de diecisiete años resistió once días sin dormir bajo vigilancia médica.",
+    "vi_lines": [
+      "Chuyện này từng có thật vào năm 1964 khi một nam sinh 17 tuổi",
+      "thức trắng 11 ngày liên tiếp dưới sự theo dõi của bác sĩ."
+    ]
+  },
+  {
+    "id": 17,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Al mismo tiempo el área frontal del cerebro que controla tus decisiones pierde energía útil y empieza a pedir combustible rápido de forma urgente.",
+    "vi_lines": [
+      "Cùng lúc đó, vùng não trước trán phụ trách suy nghĩ tỉnh táo",
+      "bị hụt năng lượng và phát tín hiệu đòi nạp đường khẩn cấp."
+    ]
+  },
+  {
+    "id": 18,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "La señal química del apetito sube sin freno mientras cae la hormona que avisa saciedad, explicando esa hambre nocturna intensa cuando trasnochas.",
+    "vi_lines": [
+      "Chất kích thích cơn đói tăng vọt còn chất báo no lại sụt giảm,",
+      "giải thích vì sao bạn hay thèm ăn khuya mỗi khi thức muộn."
+    ]
+  },
+  {
+    "id": 19,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "melancholic",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "En la mesa encienden un panel con botones de luz para medir tus reflejos, pero tu dedo presiona cada señal con un retraso evidente.",
+    "vi_lines": [
+      "Trên bàn bật bảng đèn đo phản xạ, nhưng ngón tay bạn bấm chậm",
+      "hẳn một nhịp so với ánh đèn xanh đỏ vừa lóe lên."
+    ]
+  },
+  {
+    "id": 20,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "surprised",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Estudios de laboratorio demostraron que tras veinticuatro horas sin dormir tus reflejos rinden igual que con cero coma diez por ciento de alcohol.",
+    "vi_lines": [
+      "Nhiều nghiên cứu chỉ ra sau 24 giờ thức trắng, phản xạ của bạn",
+      "chậm tương đương người đang có nồng độ cồn vượt mức cho phép."
+    ]
+  },
+  {
+    "id": 21,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "melancholic",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Al caer la segunda noche los hombros se inclinan hacia adelante y una sensación fría recorre la espalda aunque la sala siga templada.",
+    "vi_lines": [
+      "Cuối ngày thứ 2, hai vai bạn rũ hẳn về phía trước,",
+      "cơn ớn lạnh bắt đầu chạy dọc lưng dù nhiệt độ phòng vẫn ấm."
+    ]
+  },
+  {
+    "id": 22,
+    "stage": 2,
+    "day": 2,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Si cuarenta y ocho horas bastan para torcer tus reflejos de este modo, espera a ver qué apaga tu cerebro al llegar al tercer día.",
+    "vi_lines": [
+      "Nếu 48 giờ đã làm phản xạ suy giảm rõ rệt đến vậy,",
+      "hãy chờ xem não bạn tự tắt thứ gì khi bước sang ngày thứ 3."
+    ]
+  },
+  {
+    "id": 23,
+    "stage": 3,
+    "day": 4,
+    "speaker": "narrador",
+    "emotion": "melancholic",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Entre el tercer y cuarto día tus párpados se hinchan notablemente, aparecen sombras oscuras bajo los ojos y el sudor humedece tu cuello junto a la placa.",
+    "vi_lines": [
+      "Ngày 3 đến 4: mí mắt sưng húp, quầng thâm lộ đậm rõ rệt,",
+      "và cổ áo quanh bảng tên S-264 thấm đẫm mồ hôi mệt mỏi."
+    ]
+  },
+  {
+    "id": 24,
+    "stage": 3,
+    "day": 4,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "El médico golpea el bolígrafo haciendo una pregunta sencilla mientras sostiene una pelota blanca en la mano, pero miras el vacío sin parpadear.",
+    "vi_lines": [
+      "Bác sĩ gõ bút hỏi chuyện và cầm sẵn quả bóng bàn trắng trên tay,",
+      "nhưng bạn chỉ nhìn thẳng vô định, không chớp mắt lấy một lần."
+    ]
+  },
+  {
+    "id": 25,
+    "stage": 3,
+    "day": 4,
+    "speaker": "narrador",
+    "emotion": "surprised",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "De pronto el mundo entero se apaga en silencio absoluto durante tres segundos: la pelota golpea tu frente abierta antes de que vuelvas en ti.",
+    "vi_lines": [
+      "Đột ngột cả căn phòng tắt lịm im bặt 3 giây dù mắt bạn vẫn mở;",
+      "quả bóng đập thẳng vào trán bạn mới giật mình bừng tỉnh."
+    ]
+  },
+  {
+    "id": 26,
+    "stage": 3,
+    "day": 4,
+    "speaker": "narrador",
+    "emotion": "afraid",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Aturdido te frotas la frente con manos temblorosas mientras el médico anota el instante exacto en que sufriste tu primer microsueño diurno.",
+    "vi_lines": [
+      "Bạn vội ôm trán thở dốc, đôi tay run lên bần bật,",
+      "trong khi bác sĩ ghi lại cơn ngủ vi mô đầu tiên giữa ban ngày."
+    ]
+  },
+  {
+    "id": 27,
+    "stage": 3,
+    "day": 5,
+    "speaker": "narrador",
+    "emotion": "angry",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Al quinto día el tacto se vuelve tan sensible que al apoyar un dedo sobre la mesa lisa, cada veta de madera parece una astilla.",
+    "vi_lines": [
+      "Ngày 5, xúc giác mẫn cảm cực độ: vừa chạm nhẹ lên bàn nhẵn,",
+      "từng thớ gỗ sắc như gai nhọn khiến bạn rụt tay nhăn mặt."
+    ]
+  },
+  {
+    "id": 28,
+    "stage": 3,
+    "day": 5,
+    "speaker": "narrador",
+    "emotion": "melancholic",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Bajo la luz directa de exploración tus pupilas tardan una eternidad en reaccionar porque el sistema nervioso ya responde con irritación constante.",
+    "vi_lines": [
+      "Dưới ánh đèn khám trực tiếp, đồng tử mỏi mệt co giãn chậm chạp",
+      "vì hệ thần kinh đã trở nên cáu gắt và quá nhạy cảm."
+    ]
+  },
+  {
+    "id": 29,
+    "stage": 3,
+    "day": 5,
+    "speaker": "narrador",
+    "emotion": "afraid",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "En carretera nocturna, tres segundos con la mente desconectada bastan para desviar el volante hacia el borde antes de frenar a tiempo.",
+    "vi_lines": [
+      "Trên đường đêm, chỉ 3 giây não ngắt nguồn đủ khiến xe chệch làn",
+      "về mép đường trước khi người lái kịp giật mình phanh lại."
+    ]
+  },
+  {
+    "id": 30,
+    "stage": 3,
+    "day": 5,
+    "speaker": "narrador",
+    "emotion": "afraid",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Dentro de tus arterias sube una oleada continua de hormonas de alerta, apretando el diámetro de los vasos sanguíneos para sostenerte despierto.",
+    "vi_lines": [
+      "Bên trong mạch máu, hormone căng thẳng dâng cao liên tục,",
+      "ép các thành mạch co hẹp lại để giữ cho cơ thể không gục xuống."
+    ]
+  },
+  {
+    "id": 31,
+    "stage": 3,
+    "day": 5,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Al mismo tiempo las células guardianas del sistema inmune pierden velocidad por tus conductos internos, dejando tus defensas diarias muy reducidas.",
+    "vi_lines": [
+      "Đồng thời các tế bào bảo vệ miễn dịch trong máu di chuyển chậm lại,",
+      "khiến hàng rào phòng thủ tự nhiên của cơ thể suy yếu rõ rệt."
+    ]
+  },
+  {
+    "id": 32,
+    "stage": 3,
+    "day": 5,
+    "speaker": "narrador",
+    "emotion": "melancholic",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Aunque el termómetro de la habitación marca veintidós grados agradables, cruzas los brazos sobre el pecho intentando calmar el escalofrío.",
+    "vi_lines": [
+      "Dù nhiệt kế trong phòng chỉ 22 độ C hoàn toàn dễ chịu,",
+      "bạn vẫn phải khoanh tay ôm ngực vì cơ thể mất ổn định thân nhiệt."
+    ]
+  },
+  {
+    "id": 33,
+    "stage": 3,
+    "day": 5,
+    "speaker": "narrador",
+    "emotion": "calm",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "El médico anota en silencio cómo tu voz suena más lenta y tus respuestas tardan casi el doble que en la primera mañana.",
+    "vi_lines": [
+      "Bác sĩ lặng lẽ ghi chép khi giọng bạn bắt đầu chậm lại",
+      "và thời gian phản hồi câu hỏi kéo dài gấp đôi so với ngày đầu."
+    ]
+  },
+  {
+    "id": 34,
+    "stage": 3,
+    "day": 5,
+    "speaker": "narrador",
+    "emotion": "melancholic",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Pero el cansancio físico es solo la superficie; lo verdaderamente desconcertante comienza en cuanto se apagan las luces en la sexta noche.",
+    "vi_lines": [
+      "Nhưng sự mệt mỏi thể xác mới chỉ là bề nổi bên ngoài;",
+      "điều khó lường thật sự bắt đầu khi bóng tối buông vào đêm thứ 6."
+    ]
+  },
+  {
+    "id": 35,
+    "stage": 4,
+    "day": 6,
+    "speaker": "narrador",
+    "emotion": "melancholic",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "Día seis por el pasillo tenue: tus pasos se vuelven torpes mientras tu mente fatigada empieza a completar las sombras con formas falsas.",
+    "vi_lines": [
+      "Ngày thứ 6 dọc hành lang tối mờ, bước chân bạn loạng choạng",
+      "khi bộ não kiệt sức bắt đầu tự ghép những mảng bóng thành hình thù lạ."
+    ]
+  },
+  {
+    "id": 36,
+    "stage": 4,
+    "day": 6,
+    "speaker": "narrador",
+    "emotion": "afraid",
+    "split_shots": 1,
+    "no_split": true,
+    "tts_text": "En la penumbra el perchero con bata blanca parece estirarse como una silueta alta, hasta que la luz encendida devuelve su forma normal.",
+    "vi_lines": [
+      "Trong ánh sáng mờ, cây treo áo vươn thành bóng người cao lớn,",
+      "rồi lập tức trả lại dáng móc áo bình thường khi đèn bật sáng."
+    ]
+  }
+]

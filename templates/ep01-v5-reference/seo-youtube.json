@@ -1,0 +1,61 @@
+{
+  "episode": "Tập 01 v5 (Chuẩn 8–20 Phút · 72 Cảnh · A->B->C->D->E + EDSA Đô-la Xanh + Voice IndexTTS)",
+  "video_slug": "tap-01-11-dias-sin-dormir",
+  "channel": "@Sujeto264",
+  "format": "Cel-3D Three.js (1920x1080@30fps, 72 cảnh liên tục ~10-11 phút, khung EDSA không máu me, ngôi 2 'Tú' + 4 Chặng Chuyện thật ⇄ X-Ray + Phản tư)",
+  "roles": {
+    "narrador": 7
+  },
+  "title": "¿Qué Pasa En Tu Cuerpo Si No Duermes 11 Días? (Simulación Médica 3D)",
+  "title_ab": [
+    "264 Horas Sin Dormir: Qué Pasa en Tu Cerebro Hora a Hora (Simulación 3D)",
+    "¿Qué Le Ocurre a Tu Mente Tras 11 Días Sin Dormir? Análisis 3D"
+  ],
+  "tags": [
+    "que pasa si no duermes 11 dias",
+    "264 horas sin dormir simulacion",
+    "microsuenos cerebro sueno local",
+    "ciencia del sueno en 3d",
+    "sujeto 264 explicacion medica"
+  ],
+  "chapters": [
+    {
+      "segment_id": 1,
+      "timestamp": "00:00",
+      "title": "Simulación 264 horas y línea base (Día 1)"
+    },
+    {
+      "segment_id": 11,
+      "timestamp": "01:19",
+      "title": "Día 1 a 2: adenosina, reflejos y el caso de 1964"
+    },
+    {
+      "segment_id": 23,
+      "timestamp": "03:09",
+      "title": "Día 3 a 5: primer microsueño y riesgo en carretera"
+    },
+    {
+      "segment_id": 35,
+      "timestamp": "05:01",
+      "title": "Día 6 a 8: confusión visual, olvido y alarma emocional"
+    },
+    {
+      "segment_id": 47,
+      "timestamp": "06:52",
+      "title": "Día 8 a 10: fallo motor, limpieza cerebral y locución de 1959"
+    },
+    {
+      "segment_id": 59,
+      "timestamp": "08:44",
+      "title": "Día 11: apagón parcial EEG y el sueño de delfines"
+    },
+    {
+      "segment_id": 67,
+      "timestamp": "09:55",
+      "title": "Hora 264: limpieza nocturna, recuperación y reflexión"
+    }
+  ],
+  "description": "Aviso educativo: Esta simulación médica en 3D analiza de forma científica qué ocurre en el cerebro y el sistema nervioso humano si una persona pasa hasta 11 días (264 horas) sin dormir. Contenido puramente educativo y documental; nunca intentes privarte del sueño.\n\nBasado en investigación científica publicada en Science y Nature (Porkka-Heiskanen 1997, Dawson & Reid 1997, Yoo 2007, Vyazovskiy 2011, Xie & Nedergaard 2013).",
+  "total_shots": 72,
+  "duration_seconds": 645.33
+}
