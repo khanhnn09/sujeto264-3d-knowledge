@@ -18,6 +18,7 @@ description: Quy trình sản xuất chuẩn Kênh 3 @Sujeto264 Cel-3D (8–20 p
 
 1. **Chọn tập & Soạn kịch bản (`part1_script.json` `1..36`, `part2_script.json` `37..72`, `seo-youtube.json`, `sfx_cues.json`):**
    - Áp dụng cấu trúc 5 tầng `A (6) -> B (4) -> C 4 chặng (48) -> D (8) -> E (6)` với `split_shots: 1, no_split: true`.
+   - `seo-youtube.json` bắt buộc có đủ: `title`, `title_ab`, `tags`, `chapters`, `description`, `thumbnail_prompt` (prompt tạo thumbnail 16:9 chuẩn Cel-3D `@Sujeto264`, 0 máu me/thương hiệu) và `comments` (3 bình luận tiếng Tây Ban Nha ghim/tương tác).
    - Rà soát tự động bằng Python: `72` ID liên tục, `0` chữ số `\d` trong `tts_text`, `0` từ khóa cấm EDSA/thương hiệu, mọi dòng `vi_lines <= 72` ký tự.
 2. **Tạo voice IndexTTS (`--voice-id 7`) & Kiểm nghiệm 3 tầng:**
    ```powershell
@@ -44,8 +45,8 @@ description: Quy trình sản xuất chuẩn Kênh 3 @Sujeto264 Cel-3D (8–20 p
    node production/video-3d-claude/studio/render.js $ep --audio "$ep/voice_sfx.mp3" --out <slug>.mp4; if ($LASTEXITCODE -ne 0) { exit 1 }
    python .agents/plugins/youtube-3d-studio/skills/youtube-3d-production-pipeline/scripts/build_vietsub_template.py --project $ep --channel 2 --slug <slug>; if ($LASTEXITCODE -ne 0) { exit 1 }
    ```
-7. **Kiểm nghiệm đầu ra & Cập nhật lịch sử kênh:**
-   - Kiểm tra `ffprobe` (`1920×1080`, `30/1`, lệch A/V `<= 0.10s`), soi 4 khung hình `.png` cắt từ bản `-vietsub.mp4` qua `read_file`, xóa PNG tạm, cập nhật `production/video-3d-claude/kenh-3-sujeto264/CHANNEL.md`, rồi đồng bộ ngay lên GitHub.
+7. **Kiểm nghiệm đầu ra, đẩy Video Code API & Cập nhật lịch sử kênh:**
+   - Kiểm tra `ffprobe` (`1920×1080`, `30/1`, lệch A/V `<= 0.10s`), soi ảnh trích từ video xuất xưởng qua `read_file`, xóa PNG tạm, đẩy MP4 sạch + `-vi.srt` + SEO (`thumbnail_prompt` & `comments`) bằng `production/video-3d-claude/kenh-3-sujeto264/tools/upload_video_code.py` (hỗ trợ `--push-only` khi chỉ cập nhật metadata), cập nhật `production/video-3d-claude/kenh-3-sujeto264/CHANNEL.md`, rồi đồng bộ ngay lên GitHub.
 
 ## 3. Đồng bộ kiến thức sang máy chủ (1 lệnh)
 

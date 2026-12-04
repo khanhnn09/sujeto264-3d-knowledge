@@ -2,9 +2,9 @@
   "plugin": "sujeto264-3d-knowledge",
   "version": "1.0.0",
   "repository": "https://github.com/khanhnn09/sujeto264-3d-knowledge",
-  "updated_utc": "2026-12-03T17:21:45Z",
+  "updated_utc": "2026-12-04T02:44:34Z",
   "file_count": 19,
-  "total_kb": 281.87,
+  "total_kb": 283.98,
   "files": [
     {
       "path": ".gitignore",
@@ -48,8 +48,8 @@
     },
     {
       "path": "skills/sujeto264-3d-production/SKILL.md",
-      "bytes": 5711,
-      "sha256": "6b477eaf55925ce8f351053fab00cc3d1c2aa784fdb6974e7c44cde1994d7b82"
+      "bytes": 6211,
+      "sha256": "99bb9f5fbaa11f2c4177033d160208dfbdb29c2a40fdac99eb80d668d994d1e4"
     },
     {
       "path": "templates/ep01-v5-reference/build_shots.py",
@@ -68,8 +68,8 @@
     },
     {
       "path": "templates/ep01-v5-reference/seo-youtube.json",
-      "bytes": 2410,
-      "sha256": "fd0f70e084e1ef1862b2d69b84c2ae8e37f4e478778b4b51bfefa1349592c8f3"
+      "bytes": 4066,
+      "sha256": "c0fcb45cee548ec9973eb95db5c7ff626aaf345e31cfb5379ccb803cf96995ca"
     },
     {
       "path": "templates/ep01-v5-reference/sfx_cues.json",

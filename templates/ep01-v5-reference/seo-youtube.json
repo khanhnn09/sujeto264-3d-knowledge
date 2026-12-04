@@ -56,6 +56,12 @@
     }
   ],
   "description": "Aviso educativo: Esta simulación médica en 3D analiza de forma científica qué ocurre en el cerebro y el sistema nervioso humano si una persona pasa hasta 11 días (264 horas) sin dormir. Contenido puramente educativo y documental; nunca intentes privarte del sueño.\n\nBasado en investigación científica publicada en Science y Nature (Porkka-Heiskanen 1997, Dawson & Reid 1997, Yoo 2007, Vyazovskiy 2011, Xie & Nedergaard 2013).",
+  "thumbnail_prompt": "16:9 YouTube thumbnail in bold Cel-3D animation style with thick dark navy #0b1120 ink outlines matching @Sujeto264. Left side: Subject S-264 (round pale matte head, three spiky black hair tufts, round eyes with dark shadows, drooping eyelids, yellow-orange jumpsuit, chest card reading 'S-264' with black border and red vertical stripe, glowing red Bio-LED ring on chest) sitting weary at a blue clinical observation desk in front of a glowing digital counter displaying '264 HORAS'. Right side: dramatic dark-blue medical X-Ray cutaway of a translucent brain glowing amber-red, flooded with floating golden adenosine spheres and flickering electrical sparks showing half-asleep local sleep waves. Top-right corner: clean high-contrast amber warning badge reading 'HORA 264'. High saturation, ultra-readable silhouettes, clean medical education visual, zero gore, zero blood, zero brands.",
+  "comments": [
+    "📌 Comentario fijado: Si aguantaras sin dormir ¿en qué hora crees que aparecería tu primer microsueño? Escribe tu respuesta antes de llegar al minuto 03:09. En el próximo episodio probamos qué ocurre al dejar todo el azúcar durante 30 días.",
+    "🧠 Dato clave de la simulación: en el minuto 03:09 ves cómo el cerebro entra en 'sueño local' por partes mientras tus ojos siguen abiertos — por eso el sueño extremo al volante es tan peligroso (Dawson & Reid, 1997).",
+    "💬 Encuesta rápida: ¿Qué efecto te sorprendió más de estas 264 horas? (1) Microsueños automáticos (2) Alarma emocional de la amígdala al Día 6 (3) Cómo duerme solo medio hemisferio en los delfines (08:44)."
+  ],
   "total_shots": 72,
   "duration_seconds": 645.33
 }
