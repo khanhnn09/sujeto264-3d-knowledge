@@ -48,13 +48,7 @@ window.EP01V2 = (() => {
       vignette: false,
       captionMode: 'off',
       dossier: null,
-      chapterBar: {
-        chapters: 7,
-        active: Math.max(0, Math.min(6, Number(m.stage || 1) - 1)),
-        color: Number(m.day || 1) >= 9 ? '#ef4444' : '#38bdf8',
-        doneColor: '#38bdf8',
-        trackBg: 'rgba(248,250,252,0.16)'
-      }
+      chapterBar: null
     };
   }
 

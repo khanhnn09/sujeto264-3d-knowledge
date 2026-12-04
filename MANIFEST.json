@@ -2,9 +2,9 @@
   "plugin": "sujeto264-3d-knowledge",
   "version": "1.0.0",
   "repository": "https://github.com/khanhnn09/sujeto264-3d-knowledge",
-  "updated_utc": "2026-12-04T06:20:15Z",
+  "updated_utc": "2026-12-04T11:13:24Z",
   "file_count": 19,
-  "total_kb": 304.89,
+  "total_kb": 305.48,
   "files": [
     {
       "path": ".gitignore",
@@ -23,8 +23,8 @@
     },
     {
       "path": "references/CHANNEL.md",
-      "bytes": 9282,
-      "sha256": "825e646af9707a44ea7cc9252d3e3ab4818a389192f5bc385e65cea69264a47e"
+      "bytes": 10136,
+      "sha256": "953fe34ce8ae065f6027bf83752437b47e83ca7f2b2f51cc278c0b0c9c6d1d90"
     },
     {
       "path": "references/QUY-TRINH-SAN-XUAT.md",
@@ -38,8 +38,8 @@
     },
     {
       "path": "rules/AGENTS.md",
-      "bytes": 4098,
-      "sha256": "4d32190f592f4ea15aa7f788bed34971ef52c28172bdd06d2adc35d4a2660549"
+      "bytes": 4127,
+      "sha256": "1b345e2ecda435ff63332201e1b6187f04234137d44e7ef9ae367f9709980b81"
     },
     {
       "path": "scripts/sync_knowledge.py",
@@ -48,13 +48,13 @@
     },
     {
       "path": "skills/sujeto264-3d-production/SKILL.md",
-      "bytes": 7266,
-      "sha256": "cd8a12cf957bf0017ccb9d6672a99db96bf319fd401d9b2810c4769a5cdd1423"
+      "bytes": 7296,
+      "sha256": "c6a7f2ef3273c6431fa3fd24284be4e45746890e6612a2c030771c5ffe2de780"
     },
     {
       "path": "templates/ep01-v5-reference/build_shots.py",
-      "bytes": 8216,
-      "sha256": "111533f464f11ba984aee372e75dd5af110260cb46eaada45d9727dacb22653f"
+      "bytes": 8130,
+      "sha256": "c3a543183821033a7d8181ca3bda5d700e260340060136b93af964e7c0605d3c"
     },
     {
       "path": "templates/ep01-v5-reference/part1_script.json",
@@ -93,8 +93,8 @@
     },
     {
       "path": "templates/ep01-v5-reference/src_helpers.js",
-      "bytes": 36675,
-      "sha256": "c4baa2657af65d7e943a2bce9fe50e7fa456201637d1a16239bc1270aecc67d4"
+      "bytes": 36445,
+      "sha256": "0515c96d1c45c59db1994b8e6e25796ce48ce5dc4264948b45cf3d2759bbf7d1"
     },
     {
       "path": "templates/ep01-v5-reference/src_hook.js",

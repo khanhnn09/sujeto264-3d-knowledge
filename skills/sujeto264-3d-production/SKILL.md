@@ -33,7 +33,7 @@ description: Quy trình sản xuất chuẩn Kênh 3 @Sujeto264 Cel-3D (8–20 p
    ```
    - Cập nhật 7 mốc `timestamp` trong `seo-youtube.json` theo `timeline.json`. Cấm mọi sóng sin rè `46–62 Hz` / `3150 Hz`.
 4. **Lập trình Cel-3D, Nhép Miệng 1:1 & Biểu Cảm (`build_shots.py`):**
-   - Tái sử dụng mẫu `src_helpers.js`, `src_hook.js`, `src_act1/2/3.js` trong [`../../templates/ep01-v5-reference/`](../../templates/ep01-v5-reference/); bảo đảm hàm thuần `update(t, k)`, `K.rng(seed)`, giữ khoảng hở dưới `chapterBar`, không xuyên bàn, tay chạm đúng mép ngoài đạo cụ.
+   - Tái sử dụng mẫu `src_helpers.js`, `src_hook.js`, `src_act1/2/3.js` trong [`../../templates/ep01-v5-reference/`](../../templates/ep01-v5-reference/); bảo đảm hàm thuần `update(t, k)`, `K.rng(seed)`, tắt hoàn toàn thanh tiến độ đầu khung (`chapterBar: null`), không xuyên bàn, tay chạm đúng mép ngoài đạo cụ.
    - **Chống nhấp nháy sàn & lát cắt X-Ray `y=0`:** Truyền `grass: floorHex` trong `labOutdoor`, bỏ khối sàn `y = -0.12` đồng phẳng, và bật `pitchBlack: true` cho cảnh không gian tối / X-Ray để ẩn mặt phẳng `400×400`.
    - **Nhép miệng 1:1 & Biểu cảm 11 mood:** Xuất `speaker`, `emotion`, `lip` (`lip_visemes` `15fps`) trong `META72` -> `subj.drawFace({ meta, ... })` (11 sắc thái + 4 khẩu hình) và `V.syncDoc(doc, meta, t)` cho mọi cảnh thoại `doctora` (đặt góc máy 3/4 thấy rõ mặt bác sĩ).
 5. **Chụp & Soi 72 ảnh tĩnh 1080p trước render:**

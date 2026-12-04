@@ -20,7 +20,7 @@ HEADER = """/* Kênh 3 (@Sujeto264 Cel-3D) Tập 01 v5 — Full 72 Shot (8-20 Ph
 KAZ.config({
   hudStyle: 'dossier',
   letterbox: false,
-  chapterBar: { chapters: 7, color: '#ef4444', doneColor: '#38bdf8', trackBg: 'rgba(248,250,252,0.16)' },
+  chapterBar: null,
   captionMode: 'off',
   keywordStyle: 'highlight',
   captionStyle: 'editorial',
