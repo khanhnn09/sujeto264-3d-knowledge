@@ -49,8 +49,8 @@ window.EP01V2 = (() => {
       captionMode: 'off',
       dossier: null,
       chapterBar: {
-        chapters: 5,
-        active: Math.max(0, Math.min(4, Number(m.stage || 1) - 1)),
+        chapters: 7,
+        active: Math.max(0, Math.min(6, Number(m.stage || 1) - 1)),
         color: Number(m.day || 1) >= 9 ? '#ef4444' : '#38bdf8',
         doneColor: '#38bdf8',
         trackBg: 'rgba(248,250,252,0.16)'
@@ -58,7 +58,7 @@ window.EP01V2 = (() => {
     };
   }
 
-  // Phòng khám lâm sàng thống nhất với Lighting Decay từ Ngày 1 -> Ngày 11
+  // Phòng khám lâm sàng thống nhất với Lighting Decay từ Ngày 1 -> Ngày 11 (zero Z-fighting & zero X-Ray slice)
   function setupDecayRoom(K, { day = 1, topDown = false, hallway = false, pitchBlack = false, noDesk = false, deskZ = 0.15, deskDepth = 1.00 } = {}) {
     const T = K.THREE;
     const dNorm = clamp01((day - 1) / 10);
@@ -73,9 +73,16 @@ window.EP01V2 = (() => {
       skyTop,
       skyBottom: skyBot,
       fog: fogHex,
-      floor: floorHex,
+      grass: floorHex,
       grid: false
     });
+    if (pitchBlack) {
+      scene.traverse((o) => {
+        if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters && o.geometry.parameters.width === 400) {
+          o.visible = false;
+        }
+      });
+    }
 
     // Hệ thống ánh sáng suy thoái theo Ngày 1 -> 11
     const keyInt = topDown ? 3.2 : (2.25 - dNorm * 0.45);
@@ -101,9 +108,10 @@ window.EP01V2 = (() => {
 
     const roomGroup = new T.Group();
     if (!pitchBlack) {
-      // Sàn gạch tối lâm sàng
-      const floor = celBox(K, 14, 0.24, 14, floorHex, { y: -0.12, cast: false });
-      roomGroup.add(floor);
+      if (!hallway) {
+        // Thảm phòng khám mỏng nổi rõ trên mặt phẳng y=0 của labOutdoor (tuyệt đối không đồng mức y=0)
+        roomGroup.add(celBox(K, 4.6, 0.008, 3.8, day <= 2 ? 0x223047 : 0x131b29, { y: 0.006, z: -0.25, cast: false }));
+      }
 
       const wallCol = day <= 2 ? 0x26354d : (day <= 5 ? 0x1b2638 : 0x111824);
       const trimCol = 0x0f172a;
@@ -146,8 +154,8 @@ window.EP01V2 = (() => {
     const T = K.THREE;
     scene.add(camera);
     const dNorm = clamp01((day - 2) / 9);
-    const gAlpha = grainAlpha !== null ? grainAlpha : (day <= 2 ? 0.0 : 0.04 + dNorm * 0.10);
-    const sAmp = shakeAmp !== null ? shakeAmp : (day <= 2 ? 0.0 : 0.006 + dNorm * 0.022);
+    const gAlpha = grainAlpha !== null ? grainAlpha : (day <= 2 ? 0.0 : Math.min(0.055, 0.02 + dNorm * 0.035));
+    const sAmp = shakeAmp !== null ? shakeAmp : (day <= 2 ? 0.0 : 0.004 + dNorm * 0.015);
 
     let grainPlane = null, tex = null, cv = null, ctx = null;
     if (gAlpha > 0.005) {
@@ -356,77 +364,187 @@ window.EP01V2 = (() => {
 
     g.add(p.head);
 
+    function lipAt(meta, t) {
+      if (!meta || !meta.lip) return 0;
+      const idx = Math.floor(Math.max(0, t) * 15);
+      if (idx < 0 || idx >= meta.lip.length) return 0;
+      const code = meta.lip.charCodeAt(idx) - 48;
+      return code >= 1 && code <= 4 ? code : 0;
+    }
+
     function drawFace({
-      eyeOpen = 1.0,
-      pupilR = 13.0,
+      mood = null,
+      viseme = 0,
+      meta = null,
+      eyeOpen = null,
+      pupilR = null,
       lookX = 0,
       lookY = 0,
       grimace = 0.0,
       mouthOpen = 0.0,
+      sweat = null,
+      blush = null,
       t = 0
     } = {}) {
       const w = fCv.width, h = fCv.height;
       fCtx.clearRect(0, 0, w, h);
 
-      const exL = 178, exR = 334, ey = 232, my = 352;
+      const mMood = mood || (
+        day <= 1 ? 'calm' :
+        day <= 3 ? 'tired' :
+        day <= 5 ? 'dazed' :
+        day <= 8 ? 'fear' : 'sad'
+      );
+
+      const exL = 178, exR = 334, ey = 232, my = 354;
       const puff = clamp01((day - 2) / 7);
       const veins = clamp01((day - 3) / 8);
       const sag = clamp01((day - 1) / 9);
       const crack = clamp01((day - 3) / 7);
+      const showSweat = sweat !== null ? sweat : (day >= 3 || mMood === 'fear' || mMood === 'shock' || mMood === 'pained');
 
-      // Quầng thâm & hốc mắt sưng húp bên dưới mắt
-      if (puff > 0.05) {
+      // Tự động suy ra độ mở mắt, kích thước đồng tử và nháy mắt tự nhiên theo tình huống
+      const cyc = ((t % 3.4) + 3.4) % 3.4;
+      const canBlink = (mMood !== 'sleep' && mMood !== 'shock' && mMood !== 'happy' && mMood !== 'pained');
+      const blinkClosed = canBlink && cyc > 3.24 && cyc < 3.36;
+
+      let effEye = eyeOpen !== null ? eyeOpen : (
+        mMood === 'sleep' ? 0.0 :
+        mMood === 'shock' ? 1.18 :
+        mMood === 'fear' ? 1.12 :
+        mMood === 'happy' || mMood === 'relieved' ? 0.96 :
+        mMood === 'pained' ? 0.28 :
+        mMood === 'dazed' ? 0.54 :
+        mMood === 'tired' || mMood === 'sad' ? 0.62 : 0.96
+      );
+      if (blinkClosed) effEye = 0.05;
+
+      const effPupil = pupilR !== null ? pupilR : (
+        mMood === 'shock' || mMood === 'fear' ? 8.2 :
+        mMood === 'dazed' ? 16.5 :
+        mMood === 'happy' || mMood === 'relieved' ? 14.8 : 13.0
+      );
+
+      const vCode = viseme || (meta && meta.speaker === 'sujeto' ? lipAt(meta, t) : 0);
+
+      // Ứng sắc má mềm theo trạng thái
+      const effBlush = blush !== null ? blush : ((mMood === 'happy' || mMood === 'relieved') ? 0.36 : (mMood === 'pained' ? 0.24 : 0.08));
+      if (effBlush > 0.02) {
+        fCtx.fillStyle = `rgba(239, 98, 120, ${effBlush.toFixed(2)})`;
+        [exL - 28, exR + 28].forEach((cx) => {
+          fCtx.beginPath(); fCtx.ellipse(cx, ey + 48, 28, 13, 0, 0, Math.PI * 2); fCtx.fill();
+        });
+      }
+
+      // Quầng thâm & hốc mắt sưng húp bên dưới mắt (mờ ở ngày 1/hồi phục)
+      if (puff > 0.05 && mMood !== 'happy' && mMood !== 'relieved') {
         [exL, exR].forEach((ex) => {
-          const gr = fCtx.createRadialGradient(ex, ey + 18, 8, ex, ey + 22, 48 + puff * 18);
+          const gr = fCtx.createRadialGradient(ex, ey + 20, 8, ex, ey + 24, 48 + puff * 18);
           gr.addColorStop(0, `rgba(65, 34, 58, ${(0.22 + puff * 0.56).toFixed(2)})`);
           gr.addColorStop(1, 'rgba(65, 34, 58, 0)');
           fCtx.fillStyle = gr;
-          fCtx.beginPath(); fCtx.ellipse(ex, ey + 18, 48 + puff * 14, 28 + puff * 14, 0, 0, Math.PI * 2); fCtx.fill();
+          fCtx.beginPath(); fCtx.ellipse(ex, ey + 20, 48 + puff * 14, 28 + puff * 14, 0, 0, Math.PI * 2); fCtx.fill();
 
-          // Nếp bọng mắt sưng dưới mắt
-          fCtx.strokeStyle = `rgba(92, 52, 68, ${(0.25 + puff * 0.55).toFixed(2)})`;
-          fCtx.lineWidth = 3.5 + puff * 2.5;
+          fCtx.strokeStyle = `rgba(92, 52, 68, ${(0.24 + puff * 0.52).toFixed(2)})`;
+          fCtx.lineWidth = 3.2 + puff * 2.2;
           fCtx.beginPath();
-          fCtx.arc(ex, ey + 14, 34, Math.PI * 0.14, Math.PI * 0.86);
+          fCtx.arc(ex, ey + 15, 34, Math.PI * 0.14, Math.PI * 0.86);
           fCtx.stroke();
         });
       }
 
-      // Nếp xệ cơ mặt & rãnh má rũ xuống từng ngày
-      if (sag > 0.05) {
+      // Nếp rãnh má theo mệt mỏi hoặc cười tươi
+      if (mMood === 'happy') {
+        fCtx.strokeStyle = 'rgba(180, 95, 78, 0.35)';
+        fCtx.lineWidth = 2.5;
+        [-1, 1].forEach((dir) => {
+          fCtx.beginPath();
+          fCtx.arc(256 + dir * 64, my - 10, 18, dir < 0 ? 1.8 : 0.2, dir < 0 ? 2.9 : 1.3);
+          fCtx.stroke();
+        });
+      } else if (sag > 0.08) {
         fCtx.strokeStyle = `rgba(110, 68, 48, ${(0.18 + sag * 0.45).toFixed(2)})`;
         fCtx.lineWidth = 3 + sag * 2;
         [-1, 1].forEach((dir) => {
           fCtx.beginPath();
-          fCtx.moveTo(256 + dir * 32, ey + 45);
-          fCtx.quadraticCurveTo(256 + dir * 56, my - 15 + sag * 16, 256 + dir * 48, my + 32 + sag * 18);
+          fCtx.moveTo(256 + dir * 32, ey + 46);
+          fCtx.quadraticCurveTo(256 + dir * 56, my - 14 + sag * 16, 256 + dir * 48, my + 30 + sag * 16);
           fCtx.stroke();
         });
       }
 
-      // Hai mắt + tia máu đỏ + đồng tử co giãn + mí trên sưng nặng
-      const drawSingleEye = (ex, seedOff) => {
+      // Mắt biểu cảm chi tiết theo từng tình huống
+      const drawSingleEye = (ex, isLeft, seedOff) => {
+        if (mMood === 'sleep' || effEye <= 0.04) {
+          fCtx.strokeStyle = '#111827'; fCtx.lineWidth = 7; fCtx.lineCap = 'round';
+          fCtx.beginPath();
+          fCtx.moveTo(ex - 30, ey + 4);
+          fCtx.quadraticCurveTo(ex, ey + 18, ex + 30, ey + 4);
+          fCtx.stroke();
+          // Nếp lông mày êm ái khi ngủ
+          fCtx.strokeStyle = '#1f1713'; fCtx.lineWidth = 7;
+          fCtx.beginPath();
+          fCtx.moveTo(ex - 28, ey - 32);
+          fCtx.quadraticCurveTo(ex, ey - 38, ex + 28, ey - 32);
+          fCtx.stroke();
+          return;
+        }
+
+        if (mMood === 'happy' && !blinkClosed) {
+          // Mắt cong híp cười rạng rỡ
+          fCtx.strokeStyle = '#111827'; fCtx.lineWidth = 8.5; fCtx.lineCap = 'round';
+          fCtx.beginPath();
+          fCtx.moveTo(ex - 30, ey + 10);
+          fCtx.quadraticCurveTo(ex, ey - 26, ex + 30, ey + 10);
+          fCtx.stroke();
+          // Lông mày nâng cao thân thiện
+          fCtx.strokeStyle = '#1f1713'; fCtx.lineWidth = 7;
+          fCtx.beginPath();
+          fCtx.moveTo(ex - 30, ey - 36);
+          fCtx.quadraticCurveTo(ex, ey - 48, ex + 30, ey - 36);
+          fCtx.stroke();
+          return;
+        }
+
+        if (mMood === 'pained') {
+          // Mắt nhắm nghiền hình > < khi đau đớn / giật mình
+          fCtx.strokeStyle = '#111827'; fCtx.lineWidth = 8; fCtx.lineCap = 'round'; fCtx.lineJoin = 'round';
+          const dir = isLeft ? 1 : -1;
+          fCtx.beginPath();
+          fCtx.moveTo(ex - 26 * dir, ey - 16);
+          fCtx.lineTo(ex + 22 * dir, ey + 2);
+          fCtx.lineTo(ex - 26 * dir, ey + 18);
+          fCtx.stroke();
+          fCtx.strokeStyle = '#1f1713'; fCtx.lineWidth = 8;
+          fCtx.beginPath();
+          fCtx.moveTo(ex - 30, ey - 36 - dir * 10);
+          fCtx.lineTo(ex + 30, ey - 36 + dir * 10);
+          fCtx.stroke();
+          return;
+        }
+
         fCtx.save();
-        const openH = Math.max(2, eyeOpen * 29);
+        const openH = Math.max(3, Math.min(36, effEye * 30));
+        const eyeR = (mMood === 'shock' || mMood === 'fear') ? 37 : 33;
         fCtx.beginPath();
-        fCtx.ellipse(ex, ey, 33, openH, 0, 0, Math.PI * 2);
-        fCtx.fillStyle = day >= 5 ? '#fef2f2' : '#ffffff';
+        fCtx.ellipse(ex, ey, eyeR, openH, 0, 0, Math.PI * 2);
+        fCtx.fillStyle = (day >= 5 && mMood !== 'relieved') ? '#fef2f2' : '#ffffff';
         fCtx.fill();
-        fCtx.lineWidth = 4.5 + puff * 2.5;
+        fCtx.lineWidth = 4.5 + puff * 2.0;
         fCtx.strokeStyle = '#111827';
         fCtx.stroke();
         fCtx.clip();
 
-        // Tia máu mảnh hồng dịu cách điệu lâm sàng (tránh ghê rợn phản cảm)
-        if (veins > 0.05) {
+        // Tia máu mảnh khi mất ngủ nặng
+        if (veins > 0.05 && mMood !== 'relieved') {
           const count = Math.round(2 + veins * 4);
           const rng = K.rng(500 + seedOff);
           fCtx.strokeStyle = `rgba(185, 68, 72, ${(0.22 + veins * 0.42).toFixed(2)})`;
-          fCtx.lineWidth = 1.1 + veins * 0.8;
+          fCtx.lineWidth = 1.2 + veins * 0.8;
           for (let v = 0; v < count; v++) {
             const ang = (v / count) * Math.PI * 2 + (rng() - 0.5) * 0.4;
-            const rOut = 32;
-            const rIn = 20 - veins * 6;
+            const rOut = eyeR;
+            const rIn = 18 - veins * 5;
             fCtx.beginPath();
             fCtx.moveTo(ex + Math.cos(ang) * rOut, ey + Math.sin(ang) * rOut);
             fCtx.lineTo(ex + Math.cos(ang + 0.14) * ((rOut + rIn) * 0.5), ey + Math.sin(ang + 0.14) * ((rOut + rIn) * 0.5));
@@ -435,59 +553,149 @@ window.EP01V2 = (() => {
           }
         }
 
-        // Con ngươi & điểm sáng mắt
-        const px = ex + lookX * 9, py = ey + lookY * 6;
+        // Con ngươi & điểm sáng kép sinh động
+        const shakeX = (mMood === 'fear' || mMood === 'shock') ? Math.sin(t * 28 + seedOff) * 1.6 : 0;
+        const px = ex + lookX * 10 + shakeX;
+        const py = ey + lookY * 7;
         fCtx.fillStyle = '#0f172a';
-        fCtx.beginPath(); fCtx.arc(px, py, pupilR, 0, Math.PI * 2); fCtx.fill();
+        fCtx.beginPath(); fCtx.arc(px, py, effPupil, 0, Math.PI * 2); fCtx.fill();
         fCtx.fillStyle = '#ffffff';
-        fCtx.beginPath(); fCtx.arc(px - pupilR * 0.34, py - pupilR * 0.34, Math.max(2.5, pupilR * 0.28), 0, Math.PI * 2); fCtx.fill();
+        fCtx.beginPath(); fCtx.arc(px - effPupil * 0.34, py - effPupil * 0.34, Math.max(2.6, effPupil * 0.30), 0, Math.PI * 2); fCtx.fill();
+        fCtx.beginPath(); fCtx.arc(px + effPupil * 0.32, py + effPupil * 0.32, Math.max(1.4, effPupil * 0.15), 0, Math.PI * 2); fCtx.fill();
 
-        // Mí mắt trên sưng dày rũ xuống
-        if (puff > 0.1 || eyeOpen < 0.92) {
-          const lidCover = clamp01(1 - eyeOpen) * 52 + puff * 10;
+        // Mí trên sụp nặng (đờ đẫn / buồn ngủ)
+        if ((puff > 0.1 || effEye < 0.90) && mMood !== 'shock' && mMood !== 'fear') {
+          const lidCover = clamp01(1 - effEye) * 52 + puff * 10;
           fCtx.fillStyle = '#c89b79';
-          fCtx.fillRect(ex - 40, ey - 36, 80, Math.max(4, lidCover));
+          fCtx.fillRect(ex - 42, ey - 38, 84, Math.max(4, lidCover));
           fCtx.strokeStyle = '#111827'; fCtx.lineWidth = 4;
-          fCtx.beginPath(); fCtx.moveTo(ex - 36, ey - 36 + Math.max(4, lidCover)); fCtx.lineTo(ex + 36, ey - 36 + Math.max(4, lidCover)); fCtx.stroke();
+          fCtx.beginPath(); fCtx.moveTo(ex - 38, ey - 38 + Math.max(4, lidCover)); fCtx.lineTo(ex + 38, ey - 38 + Math.max(4, lidCover)); fCtx.stroke();
         }
         fCtx.restore();
 
-        // Lông mày xệ / nhíu đau đớn
-        const by = ey - 42 - grimace * 8 + sag * 8;
-        const slope = (ex < 256 ? 1 : -1) * (sag * 8 + grimace * 10);
+        // Lông mày động theo cảm xúc
+        let browY = ey - 44;
+        let slope = 0;
+        let arch = -4;
+        if (mMood === 'shock') { browY = ey - 58; arch = -16; slope = (isLeft ? -3 : 3); }
+        else if (mMood === 'fear') { browY = ey - 48; arch = -10; slope = (isLeft ? -11 : 11); }
+        else if (mMood === 'sad' || mMood === 'tired') { browY = ey - 42 + sag * 6; slope = (isLeft ? -9 : 9); }
+        else if (mMood === 'dazed') { browY = ey - 40 + (isLeft ? -6 : 6); slope = (isLeft ? 4 : -7); }
+        else if (mMood === 'curious') { browY = ey - 46 + (isLeft ? -7 : 4); arch = -9; }
+        else if (mMood === 'relieved' || mMood === 'calm') { browY = ey - 46; arch = -7; }
+        else { slope = (isLeft ? 1 : -1) * (sag * 8 + grimace * 10); browY -= grimace * 6; }
+
         fCtx.strokeStyle = '#1f1713'; fCtx.lineWidth = 8; fCtx.lineCap = 'round';
         fCtx.beginPath();
-        fCtx.moveTo(ex - 32, by - slope * 0.5);
-        fCtx.quadraticCurveTo(ex, by - 5, ex + 32, by + slope * 0.8);
+        fCtx.moveTo(ex - 32, browY - slope * 0.6);
+        fCtx.quadraticCurveTo(ex, browY + arch, ex + 32, browY + slope * 0.8);
         fCtx.stroke();
       };
-      drawSingleEye(exL, 1);
-      drawSingleEye(exR, 99);
+      drawSingleEye(exL, true, 1);
+      drawSingleEye(exR, false, 99);
 
       // Mũi
-      fCtx.strokeStyle = '#7c5338'; fCtx.lineWidth = 4;
+      fCtx.strokeStyle = '#7c5338'; fCtx.lineWidth = 4; fCtx.lineCap = 'round';
       fCtx.beginPath(); fCtx.arc(256, ey + 58, 12, Math.PI * 0.15, Math.PI * 0.85); fCtx.stroke();
 
-      // Môi khô nứt nẻ & cơ hàm cứng đờ
-      fCtx.lineCap = 'round';
-      const mW = 40 - grimace * 8;
-      const mDrop = sag * 14 + grimace * 12;
-      fCtx.strokeStyle = day >= 5 ? '#784846' : '#8a3c2d';
-      fCtx.lineWidth = 7 + crack * 2;
-      fCtx.beginPath();
-      if (mouthOpen > 0.15) {
-        fCtx.fillStyle = '#3b1518';
-        fCtx.ellipse(256, my + sag * 6, mW * 0.65, 8 + mouthOpen * 12, 0, 0, Math.PI * 2);
+      // Miệng nhép theo lip_visemes 1:1 khi nói & biểu cảm rõ ràng khi im lặng
+      fCtx.lineCap = 'round'; fCtx.lineJoin = 'round';
+      fCtx.strokeStyle = (day >= 5 && mMood !== 'happy' && mMood !== 'relieved') ? '#6b3a3a' : '#1f1713';
+      fCtx.lineWidth = 6.5 + crack * 1.5;
+
+      const drawSpokenMouth = (vc) => {
+        const mx = 256, cy = my + sag * 5;
+        let rw = 24, rh = 11, rounded = false, teethH = 5, tongue = true;
+        if (vc === 1) { rw = 24; rh = 8; teethH = 4; tongue = false; }
+        else if (vc === 2) { rw = 26; rh = 16; teethH = 6; }
+        else if (vc === 3) { rw = 17; rh = 18; rounded = true; teethH = 4; }
+        else if (vc === 4) { rw = 30; rh = 24; teethH = 7; }
+        fCtx.save();
+        fCtx.beginPath();
+        if (rounded) {
+          fCtx.ellipse(mx, cy + 2, rw, rh, 0, 0, Math.PI * 2);
+        } else {
+          fCtx.ellipse(mx, cy + 2, rw, rh, 0, 0, Math.PI * 2);
+        }
+        fCtx.fillStyle = '#450a0a';
         fCtx.fill();
+        fCtx.save();
+        fCtx.clip();
+        if (teethH > 0) {
+          fCtx.fillStyle = '#f8fafc';
+          fCtx.fillRect(mx - rw, cy - rh + 1, rw * 2, teethH);
+        }
+        if (tongue) {
+          fCtx.fillStyle = '#fb7185';
+          fCtx.beginPath();
+          fCtx.ellipse(mx, cy + rh * 0.72, rw * 0.65, rh * 0.45, 0, 0, Math.PI * 2);
+          fCtx.fill();
+        }
+        fCtx.restore();
+        fCtx.lineWidth = 5.5;
+        fCtx.strokeStyle = '#1f1713';
+        fCtx.stroke();
+        fCtx.restore();
+      };
+
+      if (vCode > 0) {
+        drawSpokenMouth(vCode);
+      } else if (mouthOpen > 0.15) {
+        const vc = mouthOpen > 0.72 ? 4 : mouthOpen > 0.42 ? 2 : 1;
+        drawSpokenMouth(vc);
+      } else if (mMood === 'happy') {
+        fCtx.beginPath();
+        fCtx.moveTo(212, my - 6);
+        fCtx.quadraticCurveTo(256, my + 34, 300, my - 6);
+        fCtx.closePath();
+        fCtx.fillStyle = '#f8fafc';
+        fCtx.fill();
+        fCtx.lineWidth = 5.5; fCtx.strokeStyle = '#1f1713'; fCtx.stroke();
+      } else if (mMood === 'relieved') {
+        fCtx.beginPath();
+        fCtx.moveTo(218, my - 2);
+        fCtx.quadraticCurveTo(256, my + 22, 294, my - 2);
+        fCtx.stroke();
+      } else if (mMood === 'shock') {
+        fCtx.fillStyle = '#3b1518';
+        fCtx.beginPath(); fCtx.ellipse(256, my + 6, 15, 19, 0, 0, Math.PI * 2); fCtx.fill();
+        fCtx.stroke();
+      } else if (mMood === 'pained') {
+        // Nghiến răng gồng đau
+        fCtx.fillStyle = '#f8fafc';
+        fCtx.beginPath();
+        fCtx.roundRect(220, my - 6, 72, 22, 10);
+        fCtx.fill();
+        fCtx.lineWidth = 5; fCtx.stroke();
+        fCtx.lineWidth = 2.5;
+        fCtx.beginPath(); fCtx.moveTo(224, my + 5); fCtx.lineTo(288, my + 5); fCtx.stroke();
+      } else if (mMood === 'fear') {
+        fCtx.beginPath();
+        fCtx.moveTo(216, my + 10);
+        fCtx.bezierCurveTo(234, my - 6, 278, my + 16, 296, my + 4);
+        fCtx.stroke();
+      } else if (mMood === 'sad' || mMood === 'tired' || mMood === 'dazed') {
+        const drop = 14 + sag * 8;
+        fCtx.beginPath();
+        fCtx.moveTo(220, my + drop);
+        fCtx.quadraticCurveTo(256, my - 6 - sag * 2, 292, my + drop);
+        fCtx.stroke();
+      } else if (mMood === 'sleep') {
+        fCtx.beginPath();
+        fCtx.moveTo(232, my + 4);
+        fCtx.quadraticCurveTo(256, my + 9, 280, my + 4);
         fCtx.stroke();
       } else {
+        const mW = 40 - grimace * 8;
+        const mDrop = sag * 12 + grimace * 12;
+        fCtx.beginPath();
         fCtx.moveTo(256 - mW, my + mDrop);
-        fCtx.quadraticCurveTo(256, my + sag * 4 - grimace * 8, 256 + mW, my + mDrop);
+        fCtx.quadraticCurveTo(256, my + 8 - grimace * 10, 256 + mW, my + mDrop);
         fCtx.stroke();
       }
-      // Nếp khô nhẹ tự nhiên trên môi (tránh vết khâu đậm phản cảm)
-      if (crack > 0.1) {
-        fCtx.strokeStyle = 'rgba(115, 64, 58, 0.42)'; fCtx.lineWidth = 1.4;
+
+      if (crack > 0.12 && vCode === 0 && mMood !== 'happy' && mMood !== 'relieved') {
+        fCtx.strokeStyle = 'rgba(115, 64, 58, 0.36)'; fCtx.lineWidth = 1.4;
         [-14, 0, 14].forEach((cx) => {
           fCtx.beginPath();
           fCtx.moveTo(256 + cx, my + sag * 6 - 1);
@@ -496,12 +704,12 @@ window.EP01V2 = (() => {
         });
       }
 
-      // Giọt mồ hôi trên trán/thái dương từ Ngày 3+
-      if (day >= 3) {
-        const dropP = (t * 0.25) % 1;
-        const dx = 388, dy = 148 + dropP * 68;
+      // Giọt mồ hôi trên trán/thái dương
+      if (showSweat && mMood !== 'sleep' && mMood !== 'happy') {
+        const dropP = (t * 0.28) % 1;
+        const dx = 392, dy = 146 + dropP * 68;
         fCtx.save();
-        fCtx.globalAlpha = 0.72 * (1 - dropP);
+        fCtx.globalAlpha = 0.78 * (1 - dropP);
         fCtx.fillStyle = '#bae6fd';
         fCtx.beginPath();
         fCtx.moveTo(dx, dy - 12);
@@ -522,7 +730,33 @@ window.EP01V2 = (() => {
     }
 
     drawFace({ t: 0 });
-    return { group: g, parts: p, drawFace, applyTremor };
+    return { group: g, parts: p, drawFace, applyTremor, lipAt };
+  }
+
+  function lipAt(meta, t) {
+    if (!meta || !meta.lip) return 0;
+    const idx = Math.floor(Math.max(0, t) * 15);
+    if (idx < 0 || idx >= meta.lip.length) return 0;
+    const code = meta.lip.charCodeAt(idx) - 48;
+    return code >= 1 && code <= 4 ? code : 0;
+  }
+
+  // Đồng bộ khẩu hình 1:1 & nhịp cử chỉ tự nhiên cho bác sĩ khi doctora nói
+  function syncDoc(doc, meta, t, { mood = 'calm', sweat = false, gesture = true } = {}) {
+    if (!doc || !doc.setFace) return 0;
+    const isDocSpeaking = Boolean(meta && meta.speaker === 'doctora');
+    const v = isDocSpeaking ? lipAt(meta, t) : 0;
+    doc.setFace({
+      mood,
+      talk: v > 0 ? 1 : 0,
+      viseme: v,
+      sweat,
+      t
+    });
+    if (isDocSpeaking && gesture && doc.parts && doc.parts.head) {
+      doc.parts.head.rotation.x = Math.sin(t * 4.2) * 0.045;
+    }
+    return v;
   }
 
   // Bác sĩ theo dõi (thay thế hoàn toàn bảng số liệu, thực hiện kiểm tra vật lý)
@@ -632,6 +866,8 @@ window.EP01V2 = (() => {
     attachFilmLens,
     mkDecaySubject,
     mkClinicalDoctor,
-    mkBookPovRig
+    mkBookPovRig,
+    lipAt,
+    syncDoc
   };
 })();

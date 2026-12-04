@@ -20,19 +20,22 @@ description: Quy trình sản xuất chuẩn Kênh 3 @Sujeto264 Cel-3D (8–20 p
    - Áp dụng cấu trúc 5 tầng `A (6) -> B (4) -> C 4 chặng (48) -> D (8) -> E (6)` với `split_shots: 1, no_split: true`.
    - `seo-youtube.json` bắt buộc có đủ: `title`, `title_ab`, `tags`, `chapters`, `description`, `thumbnail_prompt` (prompt tạo thumbnail 16:9 chuẩn Cel-3D `@Sujeto264`, 0 máu me/thương hiệu) và `comments` (3 bình luận tiếng Tây Ban Nha ghim/tương tác).
    - Rà soát tự động bằng Python: `72` ID liên tục, `0` chữ số `\d` trong `tts_text`, `0` từ khóa cấm EDSA/thương hiệu, mọi dòng `vi_lines <= 72` ký tự.
-2. **Tạo voice IndexTTS (`--voice-id 7`) & Kiểm nghiệm 3 tầng:**
+2. **Tạo voice IndexTTS đa vai (`--roles "narrador=7,sujeto=9,doctora=10"`) & Kiểm nghiệm 3 tầng:**
    ```powershell
    $ep = 'production/video-3d-claude/kenh-3-sujeto264/<slug-tap>'
-   python production/video-3d-claude/studio/tools/fetch_indextts.py --project $ep --voice-id 7 --project-name kenh3-<slug>-72; if ($LASTEXITCODE -ne 0) { exit 1 }
+   python production/video-3d-claude/studio/tools/fetch_indextts.py --project $ep --voice-id 7 --roles "narrador=7,sujeto=9,doctora=10" --project-name kenh3-<slug>-72; if ($LASTEXITCODE -ne 0) { exit 1 }
    ```
+   - Hỗ trợ phân vai rõ ràng: `narrador=7` (dẫn chuyện chính), `sujeto=9` (cảm nhận ngôi thứ nhất của `S-264`), `doctora=10` (thoại bác sĩ lâm sàng).
    - Xác nhận `gate_passed = True`, `failed = []`, tổng thời lượng nằm trong **`480s..1200s` (`8–20 phút`)**; mở nghe trực tiếp bằng `read_file` các file `.wav` từng được `qa_voice.py` xử lý/cảnh báo.
 3. **Trộn SFX sạch & Đồng bộ 7 chương SEO:**
    ```powershell
    python production/video-3d-claude/studio/tools/mix_sfx.py --project $ep; if ($LASTEXITCODE -ne 0) { exit 1 }
    ```
    - Cập nhật 7 mốc `timestamp` trong `seo-youtube.json` theo `timeline.json`. Cấm mọi sóng sin rè `46–62 Hz` / `3150 Hz`.
-4. **Lập trình Cel-3D & Kiểm tra Node VM (`build_shots.py`):**
+4. **Lập trình Cel-3D, Nhép Miệng 1:1 & Biểu Cảm (`build_shots.py`):**
    - Tái sử dụng mẫu `src_helpers.js`, `src_hook.js`, `src_act1/2/3.js` trong [`../../templates/ep01-v5-reference/`](../../templates/ep01-v5-reference/); bảo đảm hàm thuần `update(t, k)`, `K.rng(seed)`, giữ khoảng hở dưới `chapterBar`, không xuyên bàn, tay chạm đúng mép ngoài đạo cụ.
+   - **Chống nhấp nháy sàn & lát cắt X-Ray `y=0`:** Truyền `grass: floorHex` trong `labOutdoor`, bỏ khối sàn `y = -0.12` đồng phẳng, và bật `pitchBlack: true` cho cảnh không gian tối / X-Ray để ẩn mặt phẳng `400×400`.
+   - **Nhép miệng 1:1 & Biểu cảm 11 mood:** Xuất `speaker`, `emotion`, `lip` (`lip_visemes` `15fps`) trong `META72` -> `subj.drawFace({ meta, ... })` (11 sắc thái + 4 khẩu hình) và `V.syncDoc(doc, meta, t)` cho mọi cảnh thoại `doctora` (đặt góc máy 3/4 thấy rõ mặt bác sĩ).
 5. **Chụp & Soi 72 ảnh tĩnh 1080p trước render:**
    ```powershell
    python "$ep/build_shots.py"; if ($LASTEXITCODE -ne 0) { exit 1 }
@@ -40,11 +43,12 @@ description: Quy trình sản xuất chuẩn Kênh 3 @Sujeto264 Cel-3D (8–20 p
    python .agents/plugins/youtube-3d-studio/skills/youtube-3d-production-pipeline/scripts/make_stills_sheets.py --project $ep --expected-shots 72 --prefix review; if ($LASTEXITCODE -ne 0) { exit 1 }
    ```
    - Mở tất cả `review_sheet_1..3.jpg` và các cảnh trọng điểm bằng `read_file`, sửa sạch mọi lỗi trước khi chạy GPU render.
-6. **Render Full HD `1920×1080@30fps` (tuần tự 1 GPU) & Ép Vietsub:**
+6. **Render Full HD `1920×1080@30fps` (tuần tự 1 GPU) & Xuất `-vi.srt` (Video Code):**
    ```powershell
    node production/video-3d-claude/studio/render.js $ep --audio "$ep/voice_sfx.mp3" --out <slug>.mp4; if ($LASTEXITCODE -ne 0) { exit 1 }
-   python .agents/plugins/youtube-3d-studio/skills/youtube-3d-production-pipeline/scripts/build_vietsub_template.py --project $ep --channel 2 --slug <slug>; if ($LASTEXITCODE -ne 0) { exit 1 }
+   python .agents/plugins/youtube-3d-studio/skills/youtube-3d-production-pipeline/scripts/build_vietsub_template.py --project $ep --channel 2 --slug <slug> --srt-only; if ($LASTEXITCODE -ne 0) { exit 1 }
    ```
+   - Dùng `--srt-only` khi đẩy hệ thống Video Code API (không cần render bản đốt cứng `-vietsub.mp4`); bỏ `--srt-only` nếu cần xuất file `-vietsub.mp4` độc lập.
 7. **Kiểm nghiệm đầu ra, đẩy Video Code API & Cập nhật lịch sử kênh:**
    - Kiểm tra `ffprobe` (`1920×1080`, `30/1`, lệch A/V `<= 0.10s`), soi ảnh trích từ video xuất xưởng qua `read_file`, xóa PNG tạm, đẩy MP4 sạch + `-vi.srt` + SEO (`thumbnail_prompt` & `comments`) bằng `production/video-3d-claude/kenh-3-sujeto264/tools/upload_video_code.py` (hỗ trợ `--push-only` khi chỉ cập nhật metadata), cập nhật `production/video-3d-claude/kenh-3-sujeto264/CHANNEL.md`, rồi đồng bộ ngay lên GitHub.
 

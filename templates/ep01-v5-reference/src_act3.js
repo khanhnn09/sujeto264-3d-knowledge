@@ -8,7 +8,6 @@
   KAZ.shot({
     ...V.mkShotConfig(META72[50]),
     setup(K) {
-      const T = K.THREE;
       const { scene } = V.setupDecayRoom(K, { day: 10, noDesk: true });
       const camera = K.camera(36);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 10 });
@@ -21,26 +20,28 @@
       scene.add(subj.group);
 
       const doc = V.mkClinicalDoctor(K);
-      doc.position.set(0.68, 0, -0.35);
-      doc.rotation.y = -0.38;
+      doc.position.set(0.54, 0, -0.35);
+      doc.rotation.y = -0.28;
       scene.add(doc);
 
       return {
         scene, camera,
         update(t, k) {
           const z = -1.05 + k * 1.35;
-          const sway = Math.sin(k * Math.PI * 2.2) * 0.18;
-          subj.group.position.set(sway - 0.10, 0, z);
-          subj.drawFace({ eyeOpen: 0.50, grimace: 0.55, t });
+          const sway = Math.sin(k * Math.PI * 2.2) * 0.16;
+          subj.group.position.set(sway - 0.14, 0, z);
+          subj.drawFace({ mood: k < 0.5 ? 'dazed' : 'sad', lookX: sway * 1.2, meta: META72[50], t });
           subj.parts.torso.rotation.z = -sway * 0.40;
           subj.parts.armL.rotation.z = -0.32;
-          subj.parts.armR.rotation.z = 0.28;
-          doc.position.set(0.56, 0, z - 0.08);
-          doc.parts.armL.scale.y = 1.18;
-          doc.parts.armL.rotation.x = -0.45;
-          doc.parts.armL.rotation.z = -0.78;
-          camera.position.set(0.28, 1.62, z + 2.85);
-          camera.lookAt(0.12, 0.88, z + 0.15);
+          subj.parts.armR.rotation.z = 0.34;
+          doc.position.set(0.52, 0, z - 0.06);
+          doc.parts.armL.scale.y = 1.22;
+          doc.parts.armL.rotation.x = -0.58;
+          doc.parts.armL.rotation.z = -0.62;
+          doc.parts.head.rotation.x = 0.04;
+          V.syncDoc(doc, META72[50], t, { mood: 'alert' });
+          camera.position.set(0.24, 1.60, z + 2.75);
+          camera.lookAt(0.14, 1.05, z + 0.10);
           updateLens(t, k);
         }
       };
@@ -52,7 +53,7 @@
     ...V.mkShotConfig(META72[51]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 10, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 10, noDesk: true, pitchBlack: true });
       const camera = K.camera(34);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 10 });
 
@@ -97,7 +98,7 @@
     ...V.mkShotConfig(META72[52]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 10, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 10, noDesk: true, pitchBlack: true });
       const camera = K.camera(34);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 10 });
 
@@ -211,11 +212,21 @@
       return {
         scene, camera,
         update(t, k) {
-          const sagHead = V.smooth(0.15, 0.85, k);
-          subj.drawFace({ eyeOpen: 0.38 - sagHead * 0.22, grimace: 0.60, t });
-          subj.parts.torso.rotation.x = 0.28 + sagHead * 0.18;
-          subj.parts.head.rotation.x = 0.18 + sagHead * 0.24;
-          camera.position.set(0.35 - k * 0.25, 1.48, 2.35);
+          const sagHead = V.smooth(0.10, 0.90, k);
+          const microNod = Math.max(0, Math.sin(t * 2.2));
+          const isSleepDip = (k > 0.45 && microNod > 0.72) || k > 0.86;
+          const mood = isSleepDip ? 'sleep' : 'tired';
+          const eyeOpen = isSleepDip ? 0.02 : Math.max(0.14, 0.56 - sagHead * 0.32 - microNod * 0.18);
+          subj.drawFace({ mood, eyeOpen, meta: META72[54], t });
+          subj.parts.torso.rotation.x = 0.28 + sagHead * 0.16;
+          subj.parts.head.rotation.x = 0.18 + sagHead * 0.20 + microNod * 0.06;
+          subj.parts.armL.rotation.x = -1.18;
+          subj.parts.armL.rotation.z = 0.22;
+          subj.parts.armR.rotation.x = -1.18;
+          subj.parts.armR.rotation.z = -0.22;
+          subj.parts.armL.scale.y = 1.08;
+          subj.parts.armR.scale.y = 1.08;
+          camera.position.set(0.32 - k * 0.22, 1.48, 2.32);
           camera.lookAt(0, 1.18, 0.25);
           updateLens(t, k);
         }
@@ -232,25 +243,29 @@
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 10 });
 
       const subj = V.mkDecaySubject(K, { day: 10 });
-      subj.group.position.set(-0.25, 0, 0.22);
+      subj.group.position.set(-0.32, 0, 0.20);
+      subj.group.rotation.y = 0.28;
       scene.add(subj.group);
 
       const doc = V.mkClinicalDoctor(K);
-      doc.position.set(0.75, 0, 0.08);
-      doc.rotation.y = -0.85;
+      doc.position.set(0.46, 0, 0.14);
+      doc.rotation.y = -0.34;
       scene.add(doc);
 
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.48, grimace: 0.50, t });
-          subj.parts.armL.rotation.x = -0.95;
-          subj.parts.armL.scale.y = 1.18;
-          doc.parts.armL.rotation.x = -1.05;
-          doc.parts.armL.rotation.z = 0.35;
-          doc.parts.armL.scale.y = 1.25;
-          camera.position.set(0.55 - k * 0.25, 1.56, 2.65);
-          camera.lookAt(0.15, 1.18, 0.25);
+          subj.drawFace({ mood: k < 0.6 ? 'tired' : 'relieved', lookX: 0.25, meta: META72[55], t });
+          subj.parts.armR.rotation.x = -0.94;
+          subj.parts.armR.rotation.z = 0.22;
+          subj.parts.armR.scale.y = 1.16;
+          doc.parts.armL.rotation.x = -0.98;
+          doc.parts.armL.rotation.z = -0.22;
+          doc.parts.armL.scale.y = 1.22;
+          doc.parts.head.rotation.x = 0.06;
+          V.syncDoc(doc, META72[55], t, { mood: 'calm' });
+          camera.position.set(0.35 - k * 0.22, 1.54, 2.45);
+          camera.lookAt(0.08, 1.24, 0.20);
           updateLens(t, k);
         }
       };
@@ -267,17 +282,17 @@
 
       const s1 = V.mkDecaySubject(K, { day: 1 });
       s1.group.position.set(-0.68, 0, 0.10);
-      s1.drawFace({ eyeOpen: 0.98, pupilR: 13.0, t: 0 });
       const s10 = V.mkDecaySubject(K, { day: 10 });
       s10.group.position.set(0.68, 0, 0.10);
       s10.parts.torso.rotation.x = 0.34;
       s10.parts.head.rotation.x = 0.22;
-      s10.drawFace({ eyeOpen: 0.42, grimace: 0.65, t: 0 });
       scene.add(s1.group, s10.group);
 
       return {
         scene, camera,
         update(t, k) {
+          s1.drawFace({ mood: 'calm', meta: META72[56], t });
+          s10.drawFace({ mood: k < 0.5 ? 'tired' : 'sad', meta: META72[56], t });
           s10.applyTremor(t, 1.6);
           camera.position.set(0, 1.48, 3.25 - k * 0.20);
           camera.lookAt(0, 1.05, 0.10);
@@ -302,7 +317,7 @@
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.46, pupilR: 15.0, grimace: 0.62, t });
+          subj.drawFace({ mood: k < 0.5 ? 'dazed' : 'fear', meta: META72[57], t });
           subj.applyTremor(t, 2.0);
           camera.position.set(-0.18 + k * 0.20, 1.54, 2.45 - k * 0.25);
           camera.lookAt(0, 1.40, 0.20);
@@ -321,26 +336,29 @@
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 11 });
 
       const subj = V.mkDecaySubject(K, { day: 11, eegPads: true });
-      subj.group.position.set(-0.15, 0, 0.25);
+      subj.group.position.set(-0.28, 0, 0.25);
+      subj.group.rotation.y = 0.24;
       scene.add(subj.group);
 
       const doc = V.mkClinicalDoctor(K);
-      doc.position.set(0.58, 0, 0.12);
-      doc.rotation.y = -0.95;
+      doc.position.set(0.44, 0, 0.16);
+      doc.rotation.y = -0.34;
       scene.add(doc);
 
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.44, pupilR: 15.0, grimace: 0.55, t });
+          subj.drawFace({ mood: 'tired', lookX: 0.25, meta: META72[58], t });
           subj.applyTremor(t, 2.0);
           // Tay bác sĩ vươn chạm trực tiếp điện cực trên thái dương & trán S-264
-          doc.parts.torso.rotation.x = 0.14;
+          doc.parts.torso.rotation.x = 0.08;
           doc.parts.armL.scale.y = 1.28;
-          doc.parts.armL.rotation.x = -2.05 - Math.sin(k * Math.PI) * 0.14;
-          doc.parts.armL.rotation.z = 0.42;
-          camera.position.set(-0.45 + k * 0.35, 1.56, 2.25 - k * 0.25);
-          camera.lookAt(0.08, 1.44, 0.22);
+          doc.parts.armL.rotation.x = -1.96 - Math.sin(k * Math.PI) * 0.12;
+          doc.parts.armL.rotation.z = -0.36;
+          doc.parts.head.rotation.x = 0.04;
+          V.syncDoc(doc, META72[58], t, { mood: 'focus' });
+          camera.position.set(0.08, 1.56, 2.28 - k * 0.18);
+          camera.lookAt(0.05, 1.44, 0.20);
           updateLens(t, k);
         }
       };
@@ -369,7 +387,7 @@
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.44, pupilR: 15.0, grimace: 0.58, t });
+          subj.drawFace({ mood: k < 0.5 ? 'tired' : 'dazed', meta: META72[59], t });
           subj.applyTremor(t, 1.6);
           pulse.position.y = 1.66 + ((t * 1.6) % 1) * 0.28;
           pulse.scale.setScalar(Math.sin(((t * 1.6) % 1) * Math.PI) * 1.2 + 0.2);
@@ -404,7 +422,7 @@
         scene, camera,
         update(t, k) {
           const zoomIn = V.smooth(0.10, 0.90, k);
-          subj.drawFace({ eyeOpen: 0.42, grimace: 0.5, t });
+          subj.drawFace({ mood: 'fear', meta: META72[60], t });
           subj.group.visible = zoomIn < 0.78;
           gateway.visible = zoomIn > 0.40;
           lights.keyLight.intensity = 2.6 - zoomIn * 2.1;
@@ -464,6 +482,7 @@
         scene, camera,
         update(t, k) {
           const zoomIn = k < 0.5 ? V.smooth(0.05, 0.28, k) : 1.0 - V.smooth(0.74, 0.96, k);
+          subj.drawFace({ mood: k < 0.5 ? 'dazed' : 'fear', meta: META72[61], t });
           skullInt.visible = zoomIn > 0.35;
           subj.group.visible = zoomIn < 0.82;
           lights.keyLight.intensity = 3.1 - zoomIn * 2.6;
@@ -491,7 +510,7 @@
     ...V.mkShotConfig(META72[62]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 2, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 2, noDesk: true, pitchBlack: true });
       const camera = K.camera(34);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 1 });
 
@@ -571,7 +590,7 @@
     ...V.mkShotConfig(META72[63]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 2, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 2, noDesk: true, pitchBlack: true });
       const camera = K.camera(36);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 1 });
 
@@ -646,7 +665,12 @@
           const fade = V.smooth(0.25, 0.90, k);
           mInd.opacity = 0.75 * (1 - fade * 0.85);
           lights.keyLight.intensity = 2.8 - fade * 1.4;
-          subj.drawFace({ eyeOpen: 0.42 - fade * 0.28, grimace: 0.55, t });
+          subj.drawFace({
+            mood: fade > 0.78 ? 'sleep' : 'tired',
+            eyeOpen: Math.max(0.02, 0.52 - fade * 0.48),
+            meta: META72[64],
+            t
+          });
           camera.position.set(0, 1.56, 2.65);
           camera.lookAt(0, 1.46, 0.10);
           updateLens(t, k);
@@ -655,20 +679,36 @@
     }
   });
 
-  // #65 (NEW) — Đồng hồ kỹ thuật số chạm đúng 264:00 H: kết thúc quan sát lâm sàng
+  // #65 (NEW) — Đồng hồ kỹ thuật số chạm đúng 264:00 H: bác sĩ tươi cười chúc mừng S-264 kết thúc quan sát lâm sàng
   KAZ.shot({
     ...V.mkShotConfig(META72[65]),
     setup(K) {
       const T = K.THREE;
-      const { scene } = V.setupDecayRoom(K, { day: 11, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 11, noDesk: true });
       const camera = K.camera(34);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 1 });
 
+      lights.hemi.intensity = 1.05;
+      lights.keyLight.intensity = 1.85;
+
       const { tex, cv, ctx } = V.mkPanelTex(512, 256, () => {});
-      const panel = new T.Mesh(new T.PlaneGeometry(2.35, 1.18), new T.MeshBasicMaterial({ map: tex }));
-      panel.position.set(0, 1.48, 0);
-      scene.add(V.celBox(K, 2.50, 1.34, 0.14, 0x0f172a, { y: 1.48, z: -0.09 }));
-      scene.add(panel);
+      const monGrp = new T.Group();
+      monGrp.position.set(-0.78, 1.66, -0.35);
+      monGrp.rotation.y = 0.16;
+      monGrp.add(V.celBox(K, 1.78, 0.96, 0.14, 0x0f172a, { z: -0.09 }));
+      const panel = new T.Mesh(new T.PlaneGeometry(1.66, 0.84), new T.MeshBasicMaterial({ map: tex }));
+      monGrp.add(panel);
+      scene.add(monGrp);
+
+      const doc = V.mkClinicalDoctor(K);
+      doc.position.set(0.42, 0, 0.22);
+      doc.rotation.y = 0.12;
+      scene.add(doc);
+
+      const subj = V.mkDecaySubject(K, { day: 11 });
+      subj.group.position.set(1.16, 0, 0.34);
+      subj.group.rotation.y = -0.34;
+      scene.add(subj.group);
 
       return {
         scene, camera,
@@ -682,8 +722,15 @@
           ctx.fillText(label, 256, 128);
           tex.needsUpdate = true;
 
-          camera.position.set(0, 1.48, 3.25 - k * 0.25);
-          camera.lookAt(0, 1.48, 0);
+          lights.keyLight.color.setHex(done ? 0xfde68a : 0xe2e8f0);
+          doc.parts.armL.rotation.x = -0.58;
+          doc.parts.armL.rotation.z = -0.42;
+          doc.parts.head.rotation.x = 0;
+          V.syncDoc(doc, META72[65], t, { mood: 'happy' });
+          subj.drawFace({ mood: 'relieved', lookX: -0.35, meta: META72[65], t });
+
+          camera.position.set(0.16, 1.54, 3.65 - k * 0.22);
+          camera.lookAt(0.12, 1.38, 0.05);
           updateLens(t, k);
         }
       };
@@ -712,7 +759,9 @@
           const drop = V.smooth(0.15, 0.78, k);
           subj.group.position.set(-0.65 + drop * 1.25, drop * 0.72, 0.08);
           subj.group.rotation.z = drop * (Math.PI / 2);
-          subj.drawFace({ eyeOpen: Math.max(0.02, 0.55 - drop * 0.53), grimace: 0.35 * (1 - drop), t });
+          const mood = k < 0.65 ? 'relieved' : 'sleep';
+          const eyeOpen = k < 0.65 ? Math.max(0.22, 0.92 - V.smooth(0.25, 0.65, k) * 0.70) : 0.0;
+          subj.drawFace({ mood, eyeOpen, meta: META72[66], t });
           camera.position.set(1.45 - k * 0.45, 1.85, 4.15 - k * 0.35);
           camera.lookAt(0.1, 0.75, 0.08);
           updateLens(t, k);
@@ -742,15 +791,14 @@
       const subj = V.mkDecaySubject(K, { day: 9 });
       subj.group.position.set(0.60, 0.72, 0.08);
       subj.group.rotation.z = Math.PI / 2;
-      subj.drawFace({ eyeOpen: 0.02, t: 0 });
       scene.add(subj.group);
 
       const blanket = V.celBox(K, 1.34, 0.36, 1.14, 0xf8fafc, { x: 0.55, y: 0.80, z: 0.08 });
       scene.add(blanket);
 
       const doc = V.mkClinicalDoctor(K);
-      doc.position.set(0.05, 0, -0.95);
-      doc.rotation.y = 0.08;
+      doc.position.set(0.02, 0, -0.90);
+      doc.rotation.y = -0.18;
       scene.add(doc);
 
       return {
@@ -759,12 +807,15 @@
           const pull = V.smooth(0.15, 0.78, k);
           blanket.scale.x = 0.55 + pull * 0.52;
           blanket.position.x = 0.65 - pull * 0.45;
-          doc.parts.torso.rotation.x = 0.18 + Math.sin(pull * Math.PI) * 0.16;
+          doc.parts.torso.rotation.x = 0.14 + Math.sin(pull * Math.PI) * 0.14;
           doc.parts.armL.rotation.x = -0.75 - Math.sin(pull * Math.PI) * 0.25;
           doc.parts.armR.rotation.x = -0.75 - Math.sin(pull * Math.PI) * 0.25;
+          doc.parts.head.rotation.x = 0.10;
+          V.syncDoc(doc, META72[67], t, { mood: 'happy' });
+          subj.drawFace({ mood: 'sleep', meta: META72[67], t });
 
-          camera.position.set(1.05 - k * 0.42, 1.85, 3.85);
-          camera.lookAt(0.12, 0.85, 0.04);
+          camera.position.set(0.75 - k * 0.35, 1.78, 3.55);
+          camera.lookAt(-0.12, 0.92, 0.04);
           updateLens(t, k);
         }
       };
@@ -777,7 +828,7 @@
     ...V.mkShotConfig(META72[68]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 1, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 1, noDesk: true, pitchBlack: true });
       const camera = K.camera(34);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 1 });
 
@@ -835,17 +886,19 @@
       lights.keyLight.intensity = 2.35;
       lights.hemi.intensity = 1.45;
 
-      // Giường bệnh + S-264 hồi phục tươi tỉnh nằm nghỉ yên bình (chăn phủ gọn không lòi chân)
+      // Giường bệnh + S-264 hồi phục tươi tỉnh ngồi trên mép giường cạnh đồng hồ 14:00 H & điện thoại úp mặt
       scene.add(V.celBox(K, 2.4, 0.42, 1.40, 0x334155, { x: -0.45, y: 0.22 }));
       scene.add(V.celBox(K, 2.28, 0.20, 1.28, 0xe2e8f0, { x: -0.45, y: 0.52 }));
       scene.add(V.celBox(K, 0.48, 0.12, 0.72, 0xf8fafc, { x: -1.18, y: 0.68 }));
-      const blanket = V.celBox(K, 1.48, 0.34, 1.18, 0xf8fafc, { x: -0.08, y: 0.79, z: 0.08 });
+      const blanket = V.celBox(K, 1.00, 0.14, 0.84, 0xf8fafc, { x: -0.72, y: 0.69, z: -0.18 });
       scene.add(blanket);
 
       const subj = V.mkDecaySubject(K, { day: 1 });
-      subj.group.position.set(-0.08, 0.72, 0.08);
-      subj.group.rotation.z = Math.PI / 2;
-      subj.drawFace({ eyeOpen: 0.04, t: 0 });
+      subj.group.position.set(-0.08, 0.06, 0.46);
+      subj.group.rotation.y = 0.16;
+      subj.parts.legL.rotation.x = -1.40;
+      subj.parts.legR.rotation.x = -1.40;
+      subj.parts.torso.rotation.x = -0.04;
       scene.add(subj.group);
 
       // Tủ đầu giường bên phải đặt đồng hồ hồi phục 14:00 H (mặt trước PlaneGeometry sạch nét) + điện thoại úp mặt
@@ -881,8 +934,14 @@
         scene, camera,
         update(t, k) {
           glowRing.material.opacity = Math.max(0, (1.0 - V.smooth(0.35, 0.85, k)) * (0.35 + Math.sin(t * 6) * 0.15));
-          camera.position.set(0.32 - k * 0.20, 1.75, 4.05 + k * 0.20);
-          camera.lookAt(-0.02, 0.80, 0.12);
+          subj.parts.armL.rotation.x = -0.45 + Math.sin(t * 3.0) * 0.08;
+          subj.parts.armL.rotation.z = -0.18;
+          subj.parts.armR.rotation.x = -0.45 - Math.sin(t * 3.0) * 0.08;
+          subj.parts.armR.rotation.z = 0.18;
+          subj.parts.head.rotation.x = -0.04 + Math.sin(t * 2.5) * 0.03;
+          subj.drawFace({ mood: 'happy', meta: META72[69], t });
+          camera.position.set(0.32 - k * 0.18, 1.56, 3.65 + k * 0.15);
+          camera.lookAt(0.24, 1.18, 0.22);
           updateLens(t, k);
         }
       };

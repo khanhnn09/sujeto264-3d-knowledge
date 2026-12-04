@@ -2,9 +2,9 @@
   "plugin": "sujeto264-3d-knowledge",
   "version": "1.0.0",
   "repository": "https://github.com/khanhnn09/sujeto264-3d-knowledge",
-  "updated_utc": "2026-12-04T02:44:34Z",
+  "updated_utc": "2026-12-04T06:20:15Z",
   "file_count": 19,
-  "total_kb": 283.98,
+  "total_kb": 304.89,
   "files": [
     {
       "path": ".gitignore",
@@ -23,8 +23,8 @@
     },
     {
       "path": "references/CHANNEL.md",
-      "bytes": 8805,
-      "sha256": "08f692a6b53d6825f9a21d878d3ee6b73050989c2c948ff239a21d85ca81163c"
+      "bytes": 9282,
+      "sha256": "825e646af9707a44ea7cc9252d3e3ab4818a389192f5bc385e65cea69264a47e"
     },
     {
       "path": "references/QUY-TRINH-SAN-XUAT.md",
@@ -48,28 +48,28 @@
     },
     {
       "path": "skills/sujeto264-3d-production/SKILL.md",
-      "bytes": 6211,
-      "sha256": "99bb9f5fbaa11f2c4177033d160208dfbdb29c2a40fdac99eb80d668d994d1e4"
+      "bytes": 7266,
+      "sha256": "cd8a12cf957bf0017ccb9d6672a99db96bf319fd401d9b2810c4769a5cdd1423"
     },
     {
       "path": "templates/ep01-v5-reference/build_shots.py",
-      "bytes": 7929,
-      "sha256": "a710f9866e4950ad21be8d1a76499351f7f544722534b6576cc9f63ccac6ad58"
+      "bytes": 8216,
+      "sha256": "111533f464f11ba984aee372e75dd5af110260cb46eaada45d9727dacb22653f"
     },
     {
       "path": "templates/ep01-v5-reference/part1_script.json",
-      "bytes": 18232,
-      "sha256": "22d9ed6d9293a56cb19274dbbea5da9b74f3d9c177e2b76f891d8f4d97393bbe"
+      "bytes": 18346,
+      "sha256": "98ac2ece0103386be6f5ebc3efc8b0a060962c5547b2ffa2f437f6f878946f73"
     },
     {
       "path": "templates/ep01-v5-reference/part2_script.json",
-      "bytes": 18192,
-      "sha256": "346fa69ad6dce6871000cdbfe37b73263461c8a822d423da6fb3e4171c3ba64f"
+      "bytes": 18270,
+      "sha256": "2340b9e578f89fc46b2b59243d1810fe96f4880d60681155d36111a84cdaafd7"
     },
     {
       "path": "templates/ep01-v5-reference/seo-youtube.json",
-      "bytes": 4066,
-      "sha256": "c0fcb45cee548ec9973eb95db5c7ff626aaf345e31cfb5379ccb803cf96995ca"
+      "bytes": 4102,
+      "sha256": "4eb322c65b8463781e340cb3502540552a79b3ada7131315315743ade6139f6c"
     },
     {
       "path": "templates/ep01-v5-reference/sfx_cues.json",
@@ -78,28 +78,28 @@
     },
     {
       "path": "templates/ep01-v5-reference/src_act1.js",
-      "bytes": 46059,
-      "sha256": "b19109d1cb4a2f6152ebe1e8930b36251ba309a3aca741b6cd626e94b6b5c880"
+      "bytes": 49274,
+      "sha256": "38e112cad42ba9cf3edf59fb9e4b8b33da8233d9eec48baeef3a05a6c193cb34"
     },
     {
       "path": "templates/ep01-v5-reference/src_act2.js",
-      "bytes": 42213,
-      "sha256": "d1195d37d27528087ce8af317471b45ec307f11c516928bdbd6136ad03e78b53"
+      "bytes": 45510,
+      "sha256": "e5f73fecd0dfca7326f0d9a957f1065b276a77ed6dedbd903659b5d22b226399"
     },
     {
       "path": "templates/ep01-v5-reference/src_act3.js",
-      "bytes": 42285,
-      "sha256": "1895fd33ebd79c7aa43d59e13e2c5f21c0cc1953d27e258dea2330b744efd4cf"
+      "bytes": 45296,
+      "sha256": "4b5c1889b78002a2422264b46c4798e10f5a49d36fb06fcb78cfaa35ef47cadd"
     },
     {
       "path": "templates/ep01-v5-reference/src_helpers.js",
-      "bytes": 26790,
-      "sha256": "d87944a01f1644a066ddd1ee0ade9badd75682dd02a63134ab160ca86b756932"
+      "bytes": 36675,
+      "sha256": "c4baa2657af65d7e943a2bce9fe50e7fa456201637d1a16239bc1270aecc67d4"
     },
     {
       "path": "templates/ep01-v5-reference/src_hook.js",
-      "bytes": 14167,
-      "sha256": "daa30df69838e02e991388f23856322779d72d95f2447e3aff6313c2a6185fec"
+      "bytes": 14130,
+      "sha256": "58148c09109bafbbf5c08caf6df3faacbffbbb40e3dd423cbd83c9536891fdde"
     }
   ]
 }

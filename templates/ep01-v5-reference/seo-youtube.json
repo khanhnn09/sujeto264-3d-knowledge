@@ -4,7 +4,9 @@
   "channel": "@Sujeto264",
   "format": "Cel-3D Three.js (1920x1080@30fps, 72 cảnh liên tục ~10-11 phút, khung EDSA không máu me, ngôi 2 'Tú' + 4 Chặng Chuyện thật ⇄ X-Ray + Phản tư)",
   "roles": {
-    "narrador": 7
+    "narrador": 7,
+    "sujeto": 9,
+    "doctora": 10
   },
   "title": "¿Qué Pasa En Tu Cuerpo Si No Duermes 11 Días? (Simulación Médica 3D)",
   "title_ab": [
@@ -26,32 +28,32 @@
     },
     {
       "segment_id": 11,
-      "timestamp": "01:19",
+      "timestamp": "01:24",
       "title": "Día 1 a 2: adenosina, reflejos y el caso de 1964"
     },
     {
       "segment_id": 23,
-      "timestamp": "03:09",
+      "timestamp": "03:00",
       "title": "Día 3 a 5: primer microsueño y riesgo en carretera"
     },
     {
       "segment_id": 35,
-      "timestamp": "05:01",
+      "timestamp": "04:40",
       "title": "Día 6 a 8: confusión visual, olvido y alarma emocional"
     },
     {
       "segment_id": 47,
-      "timestamp": "06:52",
+      "timestamp": "06:16",
       "title": "Día 8 a 10: fallo motor, limpieza cerebral y locución de 1959"
     },
     {
       "segment_id": 59,
-      "timestamp": "08:44",
+      "timestamp": "07:55",
       "title": "Día 11: apagón parcial EEG y el sueño de delfines"
     },
     {
       "segment_id": 67,
-      "timestamp": "09:55",
+      "timestamp": "09:02",
       "title": "Hora 264: limpieza nocturna, recuperación y reflexión"
     }
   ],
@@ -63,5 +65,5 @@
     "💬 Encuesta rápida: ¿Qué efecto te sorprendió más de estas 264 horas? (1) Microsueños automáticos (2) Alarma emocional de la amígdala al Día 6 (3) Cómo duerme solo medio hemisferio en los delfines (08:44)."
   ],
   "total_shots": 72,
-  "duration_seconds": 645.33
+  "duration_seconds": 589.98
 }

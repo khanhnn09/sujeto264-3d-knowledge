@@ -44,7 +44,7 @@
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.85, pupilR: 13.5, grimace: 0.28, t });
+          subj.drawFace({ mood: 'tired', meta: META72[0], t });
           subj.applyTremor(t, 1.5);
           glassGrp.position.x = 0.46 + Math.sin(t * 38) * 0.010;
           camera.position.set(0.18 - k * 0.24, 1.44, 2.55 - k * 0.25);
@@ -84,13 +84,13 @@
           if (!hitDone) {
             const flight = V.clamp01((k - 0.12) / 0.32);
             ball.position.set(0.18 * (1 - flight), 1.32 + Math.sin(flight * Math.PI) * 0.36 + flight * 0.30, 2.05 - flight * 1.43);
-            subj.drawFace({ eyeOpen: 0.96, pupilR: 13.5, t: 0 });
+            subj.drawFace({ mood: 'dazed', meta: META72[1], t });
             subj.parts.head.rotation.set(0, 0, 0);
           } else {
             const bounce = V.clamp01((k - 0.44) / 0.24);
             ball.position.set(0.35 * bounce, Math.max(0.94, 1.62 - bounce * bounce * 0.68), 0.62 + bounce * 0.65);
             const jolt = Math.exp(-((k - 0.44) * 12));
-            subj.drawFace({ eyeOpen: jolt > 0.35 ? 0.20 : 0.92, pupilR: 11.5, grimace: 0.65 * jolt, mouthOpen: 0.42 * jolt, t });
+            subj.drawFace({ mood: jolt > 0.42 ? 'pained' : 'shock', meta: META72[1], t });
             subj.parts.head.rotation.x = -0.22 * jolt;
           }
 
@@ -198,7 +198,7 @@
           tex.needsUpdate = true;
           numStrip.visible = diss < 0.85;
 
-          subj.drawFace({ eyeOpen: 0.90, pupilR: 13.5, t });
+          subj.drawFace({ mood: freeze ? 'fear' : 'curious', meta: META72[3], t });
           subj.applyTremor(t, freeze ? 0.5 : 1.4);
 
           camera.position.set(0.30 * (1 - diss), 1.48 + diss * 0.25, 2.55 + diss * 1.40);
@@ -295,7 +295,7 @@
 
       const subj = V.mkDecaySubject(K, { day: 1 });
       subj.group.position.set(0, 0, 0.25);
-      subj.drawFace({ eyeOpen: 1.0, pupilR: 13.0, t: 0 });
+      subj.drawFace({ mood: 'happy', t: 0 });
       scene.add(subj.group);
 
       return {
@@ -320,7 +320,7 @@
             camera.lookAt(0, 1.48, 1.55);
           } else {
             const pull = V.smooth(0.54, 0.95, k);
-            subj.drawFace({ eyeOpen: 1.0, pupilR: 13.0, t });
+            subj.drawFace({ mood: 'happy', meta: META72[5], t });
             camera.position.set(-0.35 * pull, 1.48, 2.38 + pull * 0.32);
             camera.lookAt(0, 1.34, 0.25);
           }

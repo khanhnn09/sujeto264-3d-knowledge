@@ -17,28 +17,28 @@
     "id": 38,
     "stage": 4,
     "day": 7,
-    "speaker": "narrador",
+    "speaker": "doctora",
     "emotion": "calm",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "De vuelta en la sala sombría el médico pide una prueba básica de memoria: restar de siete en siete empezando desde cien.",
+    "tts_text": "Volvamos a sentarnos con calma. Haz esta prueba sencilla de memoria: empieza en cien y ve restando de siete en siete en voz alta.",
     "vi_lines": [
-      "Trở lại phòng kiểm tra, bác sĩ đưa ra bài thử trí nhớ đơn giản:",
-      "đếm ngược từ 100, mỗi lần trừ đi 7."
+      "Quay lại ngồi nghỉ một chút nào. Cậu làm bài thử trí nhớ này nhé:",
+      "bắt đầu từ 100 rồi đếm ngược, mỗi lần trừ đi 7 thật rõ."
     ]
   },
   {
     "id": 39,
     "stage": 4,
     "day": 7,
-    "speaker": "narrador",
+    "speaker": "sujeto",
     "emotion": "afraid",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "Balbuceas hasta sesenta y cinco y te quedas mudo; la habitación se borra alrededor dejando solo tu silla flotando en la nada negra.",
+    "tts_text": "Cien... noventa y tres... ochenta y seis... sesenta y cinco... no recuerdo qué estaba haciendo ni por qué estoy contando en voz alta.",
     "vi_lines": [
-      "Bạn mấp máy tới số 65 rồi khựng hẳn lại;",
-      "cả căn phòng tan rã thành vực đen kịt, chỉ còn chiếc ghế lơ lửng."
+      "Một trăm... chín ba... tám sáu... sáu lăm... tôi quên sạch",
+      "mình đang làm gì rồi, thậm chí không nhớ vì sao lại ngồi đếm!"
     ]
   },
   {
@@ -87,14 +87,14 @@
     "id": 43,
     "stage": 4,
     "day": 8,
-    "speaker": "narrador",
+    "speaker": "sujeto",
     "emotion": "sad",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "El médico hace rodar una pelota suave hacia tus manos, pero tu orden motora llega tan tarde que la esfera cae antes de tocarla.",
+    "tts_text": "La vi rodar directo hacia mi mano, pero mi brazo llegó tarde al aire... siento que mi mente piensa mucho más lento que mis ojos.",
     "vi_lines": [
-      "Bác sĩ lăn nhẹ quả bóng bàn thử phản xạ trên bàn,",
-      "nhưng tay bạn chụp hụt vào khoảng không khi bóng đã rơi."
+      "Tôi thấy rõ quả bóng lăn về phía tay mình nhưng giơ lên không kịp...",
+      "cảm giác đầu óc truyền lệnh chậm hơn cả ánh mắt nhìn thấy."
     ]
   },
   {
@@ -115,14 +115,14 @@
     "id": 45,
     "stage": 4,
     "day": 8,
-    "speaker": "narrador",
-    "emotion": "melancholic",
+    "speaker": "doctora",
+    "emotion": "calm",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "Incluso las palabras tranquilas del médico llegan a tus oídos como ecos lejanos y distorsionados mientras la fatiga invade tu sentido auditivo.",
+    "tts_text": "Sujeto doscientos sesenta y cuatro, mírame con calma. Estoy justo frente a ti y todo en la sala sigue completamente bajo control.",
     "vi_lines": [
-      "Ngay cả giọng nói điềm tĩnh của bác sĩ cũng dội vào tai bạn",
-      "như tiếng vang xa xăm méo mó vì vùng thính giác đã quá tải."
+      "S-264, nhìn thẳng vào tôi nào. Tôi đang ngồi ngay đối diện cậu,",
+      "mọi thứ trong phòng hoàn toàn bình thường và được kiểm soát chặt."
     ]
   },
   {
@@ -157,28 +157,28 @@
     "id": 48,
     "stage": 5,
     "day": 10,
-    "speaker": "narrador",
+    "speaker": "sujeto",
     "emotion": "melancholic",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "El médico apoya un vaso de agua limpia; apenas logras sujetarlo mientras el temblor continuo de tu brazo agita toda la superficie.",
+    "tts_text": "Solo quiero beber un sorbo de agua fresca, pero el brazo entero me tiembla sin parar y agita todo el vaso sobre la mesa.",
     "vi_lines": [
-      "Bác sĩ đặt cốc nước lên bàn: cánh tay bạn run bần bật,",
-      "khiến mặt nước gợn sóng liên hồi ngay trước mắt."
+      "Tôi chỉ muốn nhấp một ngụm nước mát thôi, vậy mà cả cánh tay",
+      "cứ rung bần bật làm mặt nước sóng sánh mãi không dừng."
     ]
   },
   {
     "id": 49,
     "stage": 5,
     "day": 10,
-    "speaker": "narrador",
+    "speaker": "sujeto",
     "emotion": "sad",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "Intentas responder a las preguntas clínicas finales, pero la mandíbula rígida y los labios resecos apenas dejan escapar un murmullo confuso.",
+    "tts_text": "Tengo los labios secos y la mandíbula tan rígida que apenas logro formar sílabas claras... cada palabra me cuesta el doble de esfuerzo.",
     "vi_lines": [
-      "Bạn cố cất tiếng trả lời câu hỏi kiểm tra cuối,",
-      "nhưng cơ hàm cứng đờ trên đôi môi khô không thành lời rõ ràng."
+      "Môi tôi khô rát còn cơ hàm cứng đờ đến mức ghép từng âm tiết",
+      "cũng khó khăn... mỗi tiếng thốt ra đều tốn gấp đôi sức lực."
     ]
   },
   {
@@ -199,14 +199,14 @@
     "id": 51,
     "stage": 5,
     "day": 10,
-    "speaker": "narrador",
-    "emotion": "sad",
+    "speaker": "doctora",
+    "emotion": "calm",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "Al intentar caminar sobre una línea recta marcada en el suelo, tu equilibrio cede de lado y el médico debe sostenerte del brazo.",
+    "tts_text": "Con cuidado, apóyate en mi brazo ahora mismo. Tu equilibrio se desvía hacia un lado; caminemos despacio sin forzar los pasos.",
     "vi_lines": [
-      "Khi thử bước dọc theo vạch thẳng trên sàn phòng khám,",
-      "thân người bạn nghiêng hẳn sang bên khiến bác sĩ phải đỡ lấy tay."
+      "Cẩn thận nào, vịn chắc vào cánh tay tôi ngay. Thăng bằng của cậu",
+      "đang lệch hẳn sang bên; cứ bước thật chậm thôi đừng cố quá sức."
     ]
   },
   {
@@ -255,28 +255,28 @@
     "id": 55,
     "stage": 5,
     "day": 10,
-    "speaker": "narrador",
+    "speaker": "sujeto",
     "emotion": "sad",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "Al caer la décima tarde apoyas los codos con pesadez sobre la mesa oscura mientras cada parpadeo amenaza con dejarte dormido sentado.",
+    "tts_text": "Me pesa demasiado la cabeza sobre el brazo... cada vez que bajo los párpados siento que voy a dormirme sentado en esta silla.",
     "vi_lines": [
-      "Chiều ngày thứ 10, bạn tì nặng khuỷu tay xuống mặt bàn tối;",
-      "mỗi lần nhắm mắt lại như sắp chìm hẳn vào giấc ngủ ngay trên ghế."
+      "Đầu tôi nặng như chì gục lên cánh tay... cứ mỗi lần nhắm mắt lại",
+      "là cảm giác sắp thiếp hẳn đi ngay trên chiếc ghế này rồi."
     ]
   },
   {
     "id": 56,
     "stage": 5,
     "day": 10,
-    "speaker": "narrador",
+    "speaker": "doctora",
     "emotion": "calm",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "El médico revisa el pulso de tu muñeca por última vez y confirma que las señales vitales siguen estables antes del umbral final.",
+    "tts_text": "Tu pulso radial y tus signos vitales siguen estables y seguros. Entramos ahora en la recta final hacia el día once de observación.",
     "vi_lines": [
-      "Bác sĩ kiểm tra lại mạch cổ tay bạn thêm một lần nữa,",
-      "xác nhận các chỉ số sinh tồn vẫn an toàn trước ngưỡng ngày cuối."
+      "Mạch cổ tay và các chỉ số sinh tồn của cậu vẫn ổn định an toàn.",
+      "Chúng ta sắp bước vào chặng cuối sang ngày thứ 11 rồi đây."
     ]
   },
   {
@@ -311,14 +311,14 @@
     "id": 59,
     "stage": 6,
     "day": 11,
-    "speaker": "narrador",
+    "speaker": "doctora",
     "emotion": "calm",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "Día once: el médico se inclina con cuidado y fija pequeños sensores metálicos con cables oscuros sobre tu frente húmeda para medir el cerebro.",
+    "tts_text": "Quédate quieto un momento mientras coloco estos sensores suaves en tu frente húmeda para registrar qué hace tu cerebro en el día once.",
     "vi_lines": [
-      "Ngày 11: bác sĩ cúi người gắn cẩn thận từng đầu điện cực kim loại",
-      "cùng dây dẫn tối màu lên trán đẫm mồ hôi của S-264."
+      "Ngồi yên một lát nhé, tôi gắn nhẹ các cảm biến này lên trán cậu",
+      "để ghi lại chính xác phản ứng điện não trong ngày thứ 11."
     ]
   },
   {
@@ -409,42 +409,42 @@
     "id": 66,
     "stage": 6,
     "day": 11,
-    "speaker": "narrador",
-    "emotion": "calm",
+    "speaker": "doctora",
+    "emotion": "happy",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "El reloj clínico alcanza exactamente las doscientas sesenta y cuatro horas; la observación termina y por fin tienes permiso para cerrar los ojos.",
+    "tts_text": "El reloj acaba de marcar exactamente doscientas sesenta y cuatro horas. La observación terminó con éxito; ya puedes recostarte y descansar.",
     "vi_lines": [
-      "Đồng hồ phòng khám vừa chạm đúng mốc 264 giờ;",
-      "buổi theo dõi kết thúc và bạn chính thức được phép nhắm mắt nghỉ."
+      "Đồng hồ vừa điểm đúng 264 giờ. Cuộc theo dõi đã kết thúc an toàn;",
+      "cậu có thể ngả lưng nghỉ ngơi và nhắm mắt ngay bây giờ."
     ]
   },
   {
     "id": 67,
     "stage": 7,
     "day": 11,
-    "speaker": "narrador",
+    "speaker": "sujeto",
     "emotion": "sad",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "Sin fuerzas para sostenerte un segundo más, tu cuerpo cede con suavidad sobre la cama clínica mientras los párpados caen por completo.",
+    "tts_text": "Al fin... por fin puedo apoyar la cabeza en la almohada suave y cerrar los ojos sin tener que luchar ni un minuto más.",
     "vi_lines": [
-      "Không còn chút sức lực nào nữa, S-264 ngả xuống giường bệnh",
-      "và khép chặt đôi mắt mỏi mệt để chìm vào giấc ngủ sâu."
+      "Cuối cùng... cuối cùng tôi cũng được ngả đầu lên gối êm",
+      "và khép chặt mắt lại mà chẳng phải gồng mình thêm phút nào nữa."
     ]
   },
   {
     "id": 68,
     "stage": 7,
     "day": 11,
-    "speaker": "narrador",
-    "emotion": "calm",
+    "speaker": "doctora",
+    "emotion": "happy",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "La luz dura se vuelve cálida y suave; el médico cubre con calma al voluntario con una manta blanca tibia para iniciar su recuperación.",
+    "tts_text": "Descansa tranquilo, Sujeto doscientos sesenta y cuatro. Esta manta tibia te abrigará mientras tu cerebro inicia su limpieza profunda nocturna.",
     "vi_lines": [
-      "Ánh đèn dịu hẳn thành tông vàng ấm; bác sĩ kéo tấm chăn trắng",
-      "đắp nhẹ lên vai giúp cơ thể bắt đầu chu kỳ hồi phục."
+      "Nghỉ ngơi thật sâu nhé, S-264. Tấm chăn ấm này sẽ giữ nhiệt",
+      "trong khi bộ não cậu bắt đầu chu kỳ tự dọn rửa ban đêm."
     ]
   },
   {
@@ -465,14 +465,14 @@
     "id": 70,
     "stage": 7,
     "day": 1,
-    "speaker": "narrador",
+    "speaker": "sujeto",
     "emotion": "happy",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "En el caso real de mil novecientos sesenta y cuatro, el estudiante despertó tras catorce horas de sueño profundo con la mente despejada.",
+    "tts_text": "Qué alivio despertar tras catorce horas de sueño profundo. Siento la mente completamente despejada, las manos firmes y todo el mundo vuelve a verse claro.",
     "vi_lines": [
-      "Ở ca có thật năm 1964, cậu nam sinh thức dậy sau 14 giờ ngủ sâu",
-      "với đầu óc tỉnh táo trở lại và hồi phục hoàn toàn bình thường."
+      "Thật nhẹ nhõm khi thức dậy sau 14 tiếng ngủ sâu! Đầu óc tôi",
+      "sáng suốt hẳn lại, tay hết run và mọi thứ đều rõ nét như xưa."
     ]
   },
   {
@@ -497,10 +497,10 @@
     "emotion": "calm",
     "split_shots": 1,
     "no_split": true,
-    "tts_text": "La puerta se cierra dejando una luz cálida en el suelo; ahora imagina qué pasaría si tu cuerpo dejara de sentir dolor por completo.",
+    "tts_text": "La puerta se cierra dejando una luz cálida en el suelo; ahora imagina qué pasaría si dejaras el azúcar por completo treinta días.",
     "vi_lines": [
       "Cửa phòng khép lại với vệt sáng vàng ấm trên sàn nhà;",
-      "còn điều gì xảy ra nếu bạn mất hẳn cảm giác đau? Hẹn gặp ở tập sau."
+      "còn điều gì xảy ra nếu bỏ đường suốt 30 ngày? Hẹn gặp ở tập sau."
     ]
   }
 ]

@@ -33,15 +33,20 @@ KAZ.config({
 
 def build_meta72(tl: dict, script_list: list[dict]) -> list[dict]:
     by_id = {int(s["id"]): s for s in script_list}
+    tl_by_id = {int(s["id"]): s for s in (tl.get("segments") or [])}
     meta72: list[dict] = []
     for sh in tl["shots"]:
         sid = int(sh["segment_id"])
         seg = by_id[sid]
+        seg_tl = tl_by_id.get(sid) or {}
         meta72.append({
             "shot_index": int(sh["shot_index"]),
             "segment_id": sid,
             "stage": int(seg["stage"]),
             "day": int(seg["day"]),
+            "speaker": str(seg.get("speaker") or "narrador"),
+            "emotion": str(seg.get("emotion") or "calm"),
+            "lip": str(seg_tl.get("lip_visemes") or ""),
             "dur": float(sh["dur"]),
         })
     return meta72

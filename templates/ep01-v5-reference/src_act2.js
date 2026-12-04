@@ -4,7 +4,7 @@
   'use strict';
   const V = window.EP01V2;
 
-// #20 (7.5s, NEW — Chuyện thật #2) — Góc nhìn POV lái xe đường đêm: 3 giây tắt nguồn khiến xe chệch làn rồi phanh kịp
+  // #28 (id 29, Chuyện thật #2) — Góc nhìn POV lái xe đường đêm: 3 giây tắt nguồn khiến xe chệch làn rồi phanh kịp
   KAZ.shot({
     ...V.mkShotConfig(META72[28]),
     setup(K) {
@@ -82,15 +82,16 @@
   });
 
 
-  // #29 (NEW) — X-Ray hormone căng thẳng (Cortisol) dâng cao làm mạch máu co hẹp lại
+  // #29 (id 30) — X-Ray hormone căng thẳng (Cortisol) dâng cao làm mạch máu co hẹp lại
   KAZ.shot({
     ...V.mkShotConfig(META72[29]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 5, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 5, pitchBlack: true, noDesk: true });
       const camera = K.camera(36);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 5 });
 
+      scene.background = new T.Color(0x16030a);
       lights.hemi.intensity = 0.45;
       const tunnel = new T.Group();
       tunnel.position.set(0, 1.48, 0);
@@ -132,15 +133,16 @@
     }
   });
 
-  // #30 (NEW) — X-Ray tế bào bảo vệ miễn dịch chậm chạp hẳn đi khi thiếu ngủ
+  // #30 (id 31) — X-Ray tế bào bảo vệ miễn dịch chậm chạp hẳn đi khi thiếu ngủ
   KAZ.shot({
     ...V.mkShotConfig(META72[30]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 5, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 5, pitchBlack: true, noDesk: true });
       const camera = K.camera(34);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 5 });
 
+      scene.background = new T.Color(0x050b18);
       lights.hemi.intensity = 0.55;
       const cav = new T.Group();
       cav.position.set(0, 1.48, 0);
@@ -184,7 +186,7 @@
     }
   });
 
-  // #31 (NEW) — Nhiệt kế 22°C hoàn toàn ấm áp nhưng S-264 vẫn khoanh tay run lạnh
+  // #31 (id 32, speaker: sujeto) — Nhiệt kế 22°C hoàn toàn ấm áp nhưng S-264 vẫn khoanh tay run lạnh
   KAZ.shot({
     ...V.mkShotConfig(META72[31]),
     setup(K) {
@@ -211,7 +213,13 @@
         scene, camera,
         update(t, k) {
           const sh = Math.sin(t * 36) * 0.015;
-          subj.drawFace({ eyeOpen: 0.62, grimace: 0.48, t });
+          subj.drawFace({
+            mood: k < 0.48 ? 'sad' : 'fear',
+            meta: META72[31],
+            lookX: k < 0.35 ? 0.32 : 0.0,
+            grimace: 0.42,
+            t
+          });
           subj.applyTremor(t, 1.8);
           subj.parts.armL.rotation.x = -0.85; subj.parts.armL.rotation.z = -0.58 + sh;
           subj.parts.armR.rotation.x = -0.85; subj.parts.armR.rotation.z = 0.58 - sh;
@@ -223,11 +231,10 @@
     }
   });
 
-  // #32 (NEW) — Bác sĩ ghi chú cẩn thận lên kẹp hồ sơ khi giọng S-264 chậm dần
+  // #32 (id 33, speaker: doctora) — Bác sĩ ghi chú cẩn thận lên kẹp hồ sơ khi giọng S-264 chậm dần
   KAZ.shot({
     ...V.mkShotConfig(META72[32]),
     setup(K) {
-      const T = K.THREE;
       const { scene } = V.setupDecayRoom(K, { day: 5 });
       const camera = K.camera(35);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 5 });
@@ -239,7 +246,7 @@
 
       const doc = V.mkClinicalDoctor(K);
       doc.position.set(0.75, 0, -0.68);
-      doc.rotation.y = -0.35;
+      doc.rotation.y = -0.32;
       scene.add(doc);
 
       const clip = V.celBox(K, 0.34, 0.03, 0.44, 0xf8fafc, { y: -0.02, z: 0.14 });
@@ -250,7 +257,10 @@
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.60, mouthOpen: Math.abs(Math.sin(t * 2.5)) * 0.20, grimace: 0.35, t });
+          subj.drawFace({ mood: 'dazed', meta: META72[32], t });
+          subj.applyTremor(t, 1.3);
+          doc.parts.head.rotation.set(0.06, -0.08, 0);
+          V.syncDoc(doc, META72[32], t, { mood: 'focus' });
           doc.parts.armL.rotation.x = -1.05;
           doc.parts.armR.rotation.x = -1.10 + Math.sin(t * 9) * 0.06;
           doc.parts.armR.rotation.z = 0.25 + Math.cos(t * 7) * 0.04;
@@ -262,7 +272,7 @@
     }
   });
 
-  // #33 (NEW) — Re-hook sang Đêm thứ 6: Ánh đèn phòng hạ tối từng nhịp khi S-264 nhìn về cửa hành lang
+  // #33 (id 34) — Re-hook sang Đêm thứ 6: Ánh đèn phòng hạ tối từng nhịp khi S-264 nhìn về cửa hành lang
   KAZ.shot({
     ...V.mkShotConfig(META72[33]),
     setup(K) {
@@ -279,7 +289,14 @@
         update(t, k) {
           lights.hemi.intensity = 0.72 - k * 0.45;
           lights.keyLight.intensity = 1.9 - k * 0.85;
-          subj.drawFace({ eyeOpen: 0.65, lookX: -0.35 * k, grimace: 0.35, t });
+          subj.drawFace({
+            mood: k < 0.55 ? 'tired' : 'dazed',
+            meta: META72[33],
+            lookX: -0.35 * k,
+            grimace: 0.35,
+            t
+          });
+          subj.applyTremor(t, 1.3);
           subj.parts.head.rotation.y = -0.25 * V.smooth(0.25, 0.85, k);
           camera.position.set(-0.25 + k * 0.30, 1.48, 2.55 - k * 0.25);
           camera.lookAt(0, 1.38, 0.20);
@@ -289,7 +306,7 @@
     }
   });
 
-// #13 (6.5s) — Ngày 6: Đi loạng choạng dọc hành lang tối cầm tay nhẹ + film grain (0 có người dẫn truyện)
+  // #34 (id 35) — Ngày 6: Đi loạng choạng dọc hành lang tối cầm tay nhẹ + film grain
   KAZ.shot({
     ...V.mkShotConfig(META72[34]),
     setup(K) {
@@ -311,7 +328,7 @@
           subj.parts.legL.rotation.x = stride * 0.34;
           subj.parts.legR.rotation.x = -stride * 0.34;
           subj.parts.torso.rotation.z = sway * 0.5;
-          subj.drawFace({ eyeOpen: 0.72, t });
+          subj.drawFace({ mood: 'dazed', meta: META72[34], t });
           subj.applyTremor(t, 1.4);
 
           camera.position.set(sway * 0.5, 1.55, z + 2.45);
@@ -322,26 +339,29 @@
     }
   });
 
-
-// #14 (8.0s) — Ngày 6 Ảo giác: Cây treo áo khoác biến thành bóng người cao lêu nghêu -> bác sĩ bật đèn trả lại hình gốc
+  // #35 (id 36, speaker: sujeto) — Ngày 6 Ảo giác: S-264 hoảng sợ nhìn cây treo áo khoác biến thành bóng người cao -> bật đèn nhẹ nhõm
   KAZ.shot({
     ...V.mkShotConfig(META72[35]),
     setup(K) {
       const T = K.THREE;
       const { scene, lights } = V.setupDecayRoom(K, { day: 6, hallway: true });
-      const camera = K.camera(36);
+      const camera = K.camera(38);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 6 });
 
-      // Cây treo áo khoác có thể vặn xoắn hình khối trong bóng tối -> bóng người cao lêu nghêu
+      const subj = V.mkDecaySubject(K, { day: 6 });
+      subj.group.position.set(-0.55, 0, -1.15);
+      subj.group.rotation.y = 0.65;
+      scene.add(subj.group);
+
+      // Cây treo áo khoác vặn xoắn hình khối trong bóng tối -> bóng người cao lêu nghêu
       const rack = new T.Group();
-      rack.position.set(0.35, 0, -4.1);
+      rack.position.set(0.92, 0, -0.35);
       const pole = V.celCyl(K, 0.05, 0.07, 1.85, 12, 0x3b281c, { y: 0.92 });
       const base = V.celCyl(K, 0.28, 0.32, 0.08, 16, 0x261a12, { y: 0.04 });
       const coatHead = V.celGeom(K, new T.SphereGeometry(0.16, 14, 12), 0xe2e8f0, { y: 1.88 });
       const coatBody = V.celCyl(K, 0.14, 0.34, 1.18, 14, 0xcbd5e1, { y: 1.25 });
       const armL = V.celGeom(K, new T.CapsuleGeometry(0.055, 0.55, 6, 10), 0xcbd5e1, { x: -0.24, y: 1.35, rz: 0.22 });
       const armR = V.celGeom(K, new T.CapsuleGeometry(0.055, 0.55, 6, 10), 0xcbd5e1, { x: 0.24, y: 1.35, rz: -0.22 });
-      // Hai đốm mắt trắng mờ chỉ hiện khi hóa ảo giác trong bóng tối
       const glareL = new T.Mesh(new T.SphereGeometry(0.025, 8, 8), K.glow(0xfef08a, 1.6));
       glareL.position.set(-0.06, 1.90, 0.14);
       const glareR = new T.Mesh(new T.SphereGeometry(0.025, 8, 8), K.glow(0xfef08a, 1.6));
@@ -350,40 +370,49 @@
       scene.add(rack);
 
       // Công tắc đèn tường ở bên phải
-      const swPlate = V.celBox(K, 0.18, 0.28, 0.05, 0xe2e8f0, { x: 2.04, y: 1.35, z: -1.4 });
-      const swBtn = V.celBox(K, 0.05, 0.09, 0.06, 0x475569, { x: 2.00, y: 1.35, z: -1.4 });
+      const swPlate = V.celBox(K, 0.18, 0.28, 0.05, 0xe2e8f0, { x: 2.04, y: 1.35, z: -1.0 });
+      const swBtn = V.celBox(K, 0.05, 0.09, 0.06, 0x475569, { x: 2.00, y: 1.35, z: -1.0 });
       scene.add(swPlate, swBtn);
 
       return {
         scene, camera,
         update(t, k) {
-          const lightOn = k >= 0.65;
-          // Trong bóng tối trước k=0.65, cây áo vặn xoắn kéo dài đáng sợ thành bóng người 2.5m
-          const creep = lightOn ? 0.0 : V.smooth(0.10, 0.55, k);
+          const lightOn = k >= 0.62;
+          const creep = lightOn ? 0.0 : V.smooth(0.08, 0.52, k);
 
-          lights.keyLight.intensity = lightOn ? 2.65 : 0.35;
-          lights.hemi.intensity = lightOn ? 1.55 : 0.22;
+          lights.keyLight.intensity = lightOn ? 2.55 : 0.45;
+          lights.hemi.intensity = lightOn ? 1.45 : 0.32;
           lights.rimL.intensity = lightOn ? 1.25 : 1.75;
 
-          rack.scale.y = 1.0 + creep * 0.48;
+          rack.scale.y = 1.0 + creep * 0.28;
           rack.rotation.z = creep * Math.sin(t * 2.2) * 0.06;
           armL.rotation.z = 0.22 + creep * 0.32;
           armR.rotation.z = -0.22 - creep * 0.32;
-          glareL.visible = creep > 0.35 && !lightOn;
-          glareR.visible = creep > 0.35 && !lightOn;
+          glareL.visible = creep > 0.30 && !lightOn;
+          glareR.visible = creep > 0.30 && !lightOn;
           coatHead.scale.setScalar(lightOn ? 0.35 : (0.5 + creep * 0.75));
           swBtn.position.x = lightOn ? 1.98 : 2.01;
 
-          camera.position.set(-0.2 + k * 0.35, 1.48, -0.4 - k * 0.55);
-          camera.lookAt(0.32, 1.45 + creep * 0.35, -4.1);
+          subj.drawFace({
+            mood: lightOn ? 'relieved' : 'fear',
+            meta: META72[35],
+            lookX: lightOn ? 0.15 : 0.35,
+            t
+          });
+          subj.applyTremor(t, lightOn ? 0.5 : 1.7);
+          subj.parts.head.rotation.y = lightOn ? 0.10 : 0.18;
+          subj.parts.armL.rotation.x = lightOn ? -0.10 : -0.35;
+          subj.parts.armR.rotation.x = lightOn ? -0.10 : -0.45;
+
+          camera.position.set(0.10 + k * 0.12, 1.46, 2.75 - k * 0.35);
+          camera.lookAt(0.15, 1.36, -0.85);
           updateLens(t, k, lightOn ? 0 : 0.008);
         }
       };
     }
   });
 
-
-// #15 (6.5s) — Ngày 7: Lùi sát tường, hốc mắt sâu, ngực phập phồng nhìn cây móc áo vô hại
+  // #36 (id 37, speaker: narrador) — Ngày 7: Lùi sát tường, hốc mắt sâu, ngực phập phồng nhìn cây móc áo vô hại
   KAZ.shot({
     ...V.mkShotConfig(META72[36]),
     setup(K) {
@@ -392,7 +421,7 @@
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 7 });
 
       const subj = V.mkDecaySubject(K, { day: 7 });
-      subj.group.position.set(-1.55, 0, -0.4);
+      subj.group.position.set(-1.58, 0, -0.4);
       subj.group.rotation.y = 0.95;
       scene.add(subj.group);
 
@@ -403,7 +432,14 @@
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.92, pupilR: 15.0, lookX: 0.55, grimace: 0.5, mouthOpen: 0.3, t });
+          subj.drawFace({
+            mood: 'fear',
+            meta: META72[36],
+            lookX: 0.48,
+            grimace: 0.5,
+            sweat: true,
+            t
+          });
           subj.applyTremor(t, 1.6);
           subj.parts.torso.scale.z = 1.0 + Math.sin(t * 7.2) * 0.055;
           camera.position.set(0.15 - k * 0.25, 1.52, 1.65);
@@ -414,8 +450,7 @@
     }
   });
 
-
-// #16 (6.5s) — Ngày 7: Trong phòng u tối, bác sĩ bấm giờ yêu cầu đếm ngược 100 trừ 7
+  // #37 (id 38, speaker: doctora) — Ngày 7: Trong phòng u tối, bác sĩ bấm giờ yêu cầu đếm ngược 100 trừ 7
   KAZ.shot({
     ...V.mkShotConfig(META72[37]),
     setup(K) {
@@ -430,17 +465,19 @@
 
       const doc = V.mkClinicalDoctor(K);
       doc.position.set(1.05, 0, -0.65);
-      doc.rotation.y = -0.35;
+      doc.rotation.y = -0.38;
       scene.add(doc);
 
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.65, pupilR: 12.5, mouthOpen: Math.abs(Math.sin(t * 4.5)) * 0.25, grimace: 0.4, t });
+          subj.drawFace({ mood: 'tired', meta: META72[37], grimace: 0.35, t });
           subj.applyTremor(t, 1.6);
-          doc.parts.armR.rotation.x = -0.65;
-          camera.position.set(0.95 - k * 0.45, 1.48, 2.75 - k * 0.2);
-          camera.lookAt(-0.15, 1.28, 0.35);
+          doc.parts.head.rotation.set(0.03, -0.10, 0);
+          V.syncDoc(doc, META72[37], t, { mood: 'calm' });
+          doc.parts.armR.rotation.x = -0.65 + Math.sin(t * 2.4) * 0.06;
+          camera.position.set(0.85 - k * 0.35, 1.50, 3.05 - k * 0.2);
+          camera.lookAt(0.15, 1.28, 0.30);
           updateLens(t, k);
         }
       };
@@ -448,7 +485,7 @@
   });
 
 
-// #17 (8.5s) — Ngày 7 Đứt gãy trí nhớ lúc "65": Căn phòng rã ra biến mất vào khoảng đen kịt, chỉ còn chiếc ghế lơ lửng
+  // #38 (id 39, speaker: sujeto) — Ngày 7 Đứt gãy trí nhớ lúc "65": Căn phòng rã ra biến mất vào khoảng đen kịt, chỉ còn chiếc ghế lơ lửng
   KAZ.shot({
     ...V.mkShotConfig(META72[38]),
     setup(K) {
@@ -456,6 +493,16 @@
       const { scene, roomGroup, deskGroup, lights } = V.setupDecayRoom(K, { day: 7, deskZ: 1.20 });
       const camera = K.camera(34);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 7 });
+
+      let baseFloor = null;
+      scene.traverse((o) => {
+        if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters && o.geometry.parameters.width === 400) {
+          baseFloor = o;
+        }
+      });
+      const origBg = scene.background;
+      const voidBg = new T.Color(0x020408);
+      const origFogCol = scene.fog ? scene.fog.color.clone() : new T.Color(0x0d1424);
 
       // Ghế kim loại tối (luôn giữ lại lơ lửng giữa khoảng không đen kịt!)
       const chair = new T.Group();
@@ -483,16 +530,22 @@
           const freeze = k >= 0.45;
           const diss = V.smooth(0.46, 0.86, k);
 
-          // Phòng thí nghiệm & bàn tan rã trượt xuống vực đen tối hoàn toàn
+          // Phòng thí nghiệm, bàn và mặt sàn y=0 trượt xuống vực đen tối hoàn toàn (không cắt qua ghế/vực)
           roomGroup.position.y = -diss * 7.5;
-          roomGroup.visible = diss < 0.96;
+          roomGroup.visible = diss < 0.90;
+          if (baseFloor) {
+            baseFloor.position.y = -diss * 7.5;
+            baseFloor.visible = diss < 0.85;
+          }
           if (deskGroup) {
             deskGroup.position.y = -diss * 6.5;
             deskGroup.rotation.x = diss * 0.45;
-            deskGroup.visible = diss < 0.92;
+            deskGroup.visible = diss < 0.88;
           }
+          scene.background = diss > 0.48 ? voidBg : origBg;
+          if (scene.fog) scene.fog.color.copy(origFogCol).lerp(voidBg, diss);
           lights.hemi.intensity = 0.65 * (1 - diss * 0.72);
-          lights.rimL.intensity = 1.65 + diss * 0.85; // giữ viền nhân vật & chiếc ghế sáng rõ giữa nền đen kịt!
+          lights.rimL.intensity = 1.65 + diss * 0.85;
 
           // Hiển thị bước đếm ngược tới 65 rồi khựng lại
           ctx.clearRect(0, 0, cv.width, cv.height);
@@ -505,9 +558,8 @@
           numStrip.visible = diss < 0.82;
 
           subj.drawFace({
-            eyeOpen: freeze ? 0.92 : 0.70,
-            pupilR: freeze ? 14.5 : 12.0,
-            mouthOpen: freeze ? 0.02 : Math.abs(Math.sin(t * 5)) * 0.25,
+            mood: freeze ? 'fear' : 'dazed',
+            meta: META72[38],
             t
           });
           subj.applyTremor(t, freeze ? 0.4 : 1.5);
@@ -520,16 +572,16 @@
     }
   });
 
-
-  // #39 (NEW) — X-Ray vùng lưu giữ ký ức mới (Hippocampus): các khối ký ức trượt rơi xuống vực đen trước khi kịp lưu
+  // #39 (id 40) — X-Ray vùng lưu giữ ký ức mới (Hippocampus): các khối ký ức trượt rơi xuống vực đen trước khi kịp lưu
   KAZ.shot({
     ...V.mkShotConfig(META72[39]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 7, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 7, pitchBlack: true, noDesk: true });
       const camera = K.camera(34);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 7 });
 
+      scene.background = new T.Color(0x030712);
       lights.hemi.intensity = 0.6;
       const cav = new T.Group();
       cav.position.set(0, 1.48, 0);
@@ -565,15 +617,16 @@
     }
   });
 
-  // #40 (NEW) — X-Ray trung tâm báo động cảm xúc (Amygdala) bật đỏ +60% khi phanh vùng trán suy yếu
+  // #40 (id 41) — X-Ray trung tâm báo động cảm xúc (Amygdala) bật đỏ +60% khi phanh vùng trán suy yếu
   KAZ.shot({
     ...V.mkShotConfig(META72[40]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 7, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 7, pitchBlack: true, noDesk: true });
       const camera = K.camera(34);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 7 });
 
+      scene.background = new T.Color(0x09040a);
       lights.hemi.intensity = 0.45;
       const cav = new T.Group();
       cav.position.set(0, 1.48, 0);
@@ -611,7 +664,7 @@
     }
   });
 
-// #18 (8.0s) — Cú máy X-Ray #2: Ôm ngực -> lao xuyên lồng ngực -> tim đập dồn làm rung máy quay + mạch máu co thắt -> rút ra phòng
+  // #41 (id 42, speaker: narrador) — Cú máy X-Ray #2: Ôm ngực -> lao xuyên lồng ngực -> tim đập dồn làm rung máy quay + mạch máu co thắt -> rút ra phòng
   KAZ.shot({
     ...V.mkShotConfig(META72[41]),
     setup(K) {
@@ -652,7 +705,13 @@
           subj.group.visible = zoomIn < 0.82;
           lights.hemi.intensity = 0.72 - zoomIn * 0.55;
 
-          subj.drawFace({ eyeOpen: 0.72, grimace: 0.65, t });
+          subj.drawFace({
+            mood: k < 0.25 ? 'pained' : 'fear',
+            meta: META72[41],
+            grimace: 0.65,
+            t
+          });
+          subj.applyTremor(t, 1.5);
           subj.parts.armL.rotation.x = -0.95; subj.parts.armL.rotation.z = -0.35;
           subj.parts.armR.rotation.x = -0.95; subj.parts.armR.rotation.z = 0.35;
 
@@ -670,24 +729,23 @@
     }
   });
 
-
-// #19 (6.5s) — Ngày 8: Bác sĩ ném bóng bàn nhẹ, người thí nghiệm phản xạ trễ chụp hụt làm bóng rơi khỏi bàn
+  // #42 (id 43, speaker: sujeto) — Ngày 8: Bác sĩ ném bóng bàn nhẹ, S-264 phản xạ trễ chụp hụt làm bóng rơi khỏi bàn
   KAZ.shot({
     ...V.mkShotConfig(META72[42]),
     setup(K) {
       const T = K.THREE;
       const { scene } = V.setupDecayRoom(K, { day: 8 });
-      const camera = K.camera(35);
+      const camera = K.camera(36);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 8 });
 
       const subj = V.mkDecaySubject(K, { day: 8 });
-      subj.group.position.set(-0.35, 0, 0.95);
-      subj.group.rotation.y = Math.PI - 0.15;
+      subj.group.position.set(-0.22, 0, 0.95);
+      subj.group.rotation.y = -2.62;
       scene.add(subj.group);
 
       const doc = V.mkClinicalDoctor(K);
-      doc.position.set(0.65, 0, -0.68);
-      doc.rotation.y = -0.35;
+      doc.position.set(0.35, 0, -0.68);
+      doc.rotation.y = -0.45;
       scene.add(doc);
 
       const ball = V.celGeom(K, new T.SphereGeometry(0.056, 14, 12), 0xf8fafc, {});
@@ -696,37 +754,46 @@
       return {
         scene, camera,
         update(t, k) {
-          // Bác sĩ vung tay ném nhẹ bóng bàn từ k=0.02..0.20 -> bóng lăn tới rơi mép bàn ở k=0.58; tay S-264 vồ hụt!
           const toss = V.smooth(0.02, 0.20, k);
           doc.parts.torso.rotation.x = 0.16 * toss;
           doc.parts.armR.rotation.x = -0.25 - toss * 1.15;
           doc.parts.armR.scale.y = 1.0 + toss * 0.30;
+          doc.parts.head.rotation.set(0.05, -0.10, 0);
+          V.syncDoc(doc, META72[42], t, { mood: 'focus' });
 
           const roll = V.clamp01((k - 0.10) / 0.55);
           const fall = V.smooth(0.65, 0.95, k);
-          ball.position.set(0.35 - roll * 0.70 - fall * 0.35, 0.94 - fall * 0.85, -0.18 + roll * 0.65 + fall * 0.35);
+          ball.position.set(
+            0.15 - roll * 0.33 - fall * 0.55,
+            0.94 - fall * 0.85,
+            -0.22 + roll * 0.84 + fall * 0.18
+          );
 
-          const grab = V.smooth(0.55, 0.78, k);
-          subj.drawFace({ eyeOpen: 0.62, grimace: 0.45, lookY: 0.5, t });
+          const grab = V.smooth(0.52, 0.78, k);
+          subj.drawFace({
+            mood: k < 0.60 ? 'dazed' : 'sad',
+            meta: META72[42],
+            lookY: 0.45,
+            t
+          });
           subj.applyTremor(t, 1.8);
-          subj.parts.armL.scale.y = 1.0 + grab * 0.48;
-          subj.parts.armL.rotation.x = -0.45 - grab * 0.95;
+          subj.parts.armR.scale.y = 1.0 + grab * 0.48;
+          subj.parts.armR.rotation.x = -0.45 - grab * 0.95;
 
-          camera.position.set(1.25 - k * 0.30, 1.72, 2.75);
-          camera.lookAt(0.0, 1.05, 0.20);
+          camera.position.set(-2.55 + k * 0.20, 1.66, 0.15);
+          camera.lookAt(0.05, 1.24, 0.15);
           updateLens(t, k);
         }
       };
     }
   });
 
-
-  // #43 (NEW — Chuyện thật #3) — Thủy thủ đi biển đêm một mình dễ nghe tiếng vọng & nhìn nhầm bóng trên boong tàu
+  // #43 (id 44, Chuyện thật #3) — Thủy thủ đi biển đêm một mình dễ nghe tiếng vọng & nhìn nhầm bóng trên boong tàu
   KAZ.shot({
     ...V.mkShotConfig(META72[43]),
     setup(K) {
       const T = K.THREE;
-      const { scene, lights } = V.setupDecayRoom(K, { day: 7, noDesk: true });
+      const { scene, lights } = V.setupDecayRoom(K, { day: 7, pitchBlack: true, noDesk: true });
       const camera = K.camera(36);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 7 });
 
@@ -777,28 +844,32 @@
     }
   });
 
-  // #44 (NEW) — Méo mó thính giác: Bác sĩ nói nhẹ bên kia bàn nhưng vòng sóng âm dội vào tai S-264 bị lệch méo
+  // #44 (id 45, speaker: doctora) — CRITICAL FIX: Bác sĩ nói nhẹ qua bàn (khẩu hình rõ) trong khi S-264 nheo mắt nghiêng tai nghe sóng âm méo
   KAZ.shot({
     ...V.mkShotConfig(META72[44]),
     setup(K) {
       const T = K.THREE;
       const { scene } = V.setupDecayRoom(K, { day: 8 });
-      const camera = K.camera(35);
+      const camera = K.camera(37);
       const updateLens = V.attachFilmLens(K, scene, camera, { day: 8 });
 
-      const subj = V.mkDecaySubject(K, { day: 8 });
-      subj.group.position.set(-0.45, 0, 0.95);
-      subj.group.rotation.y = Math.PI - 0.30;
-      scene.add(subj.group);
-
       const doc = V.mkClinicalDoctor(K);
-      doc.position.set(0.95, 0, -0.68);
-      doc.rotation.y = -0.35;
+      doc.position.set(-0.65, 0, -0.68);
+      doc.rotation.y = 0.28;
       scene.add(doc);
+
+      const subj = V.mkDecaySubject(K, { day: 8 });
+      subj.group.position.set(0.72, 0, 0.88);
+      subj.group.rotation.y = -1.88;
+      scene.add(subj.group);
 
       const waves = [];
       for (let i = 0; i < 4; i++) {
-        const w = new T.Mesh(new T.RingGeometry(0.16, 0.21, 24), new T.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65, side: T.DoubleSide }));
+        const w = new T.Mesh(
+          new T.RingGeometry(0.14, 0.19, 24),
+          new T.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72, side: T.DoubleSide })
+        );
+        w.rotation.y = 0.72;
         w.userData = { ph: i * 0.25 };
         scene.add(w);
         waves.push(w);
@@ -807,23 +878,40 @@
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.56, grimace: 0.50, t });
-          subj.applyTremor(t, 1.5);
-          waves.forEach((w) => {
-            const p = (t * 0.8 + w.userData.ph) % 1;
-            w.position.set(0.75 - p * 1.15, 1.48 + Math.sin(t * 10 + p * 6) * 0.08, -0.45 + p * 1.35);
-            w.scale.set(1.0 + p * 1.2, 1.0 + p * 0.6, 1);
-            w.material.opacity = (1 - p) * 0.65;
+          doc.parts.head.rotation.set(0.0, 0.08, 0);
+          V.syncDoc(doc, META72[44], t, { mood: 'calm' });
+          doc.parts.armR.rotation.x = -0.38 + Math.sin(t * 2.8) * 0.08;
+
+          subj.drawFace({
+            mood: k < 0.55 ? 'dazed' : 'fear',
+            meta: META72[44],
+            eyeOpen: 0.46,
+            lookX: -0.35,
+            grimace: 0.35,
+            t
           });
-          camera.position.set(1.25 - k * 0.35, 1.58, 2.55);
-          camera.lookAt(0.05, 1.32, 0.15);
+          subj.applyTremor(t, 1.5);
+          subj.parts.head.rotation.y = 0.18;
+          subj.parts.head.rotation.z = -0.12 + Math.sin(t * 19) * 0.015;
+
+          waves.forEach((w) => {
+            const p = (t * 0.75 + w.userData.ph) % 1;
+            const warp = Math.sin(t * 9 + p * 6) * 0.10;
+            w.position.set(-0.52 + p * 1.10, 1.48 + warp, -0.48 + p * 1.20);
+            w.scale.set(0.9 + p * 1.3, 0.9 + p * 0.55 + Math.abs(warp), 1);
+            w.rotation.z = p * 0.65 * Math.sin(t * 4);
+            w.material.opacity = (1 - p) * 0.72;
+          });
+
+          camera.position.set(-2.05 + k * 0.18, 1.56, 2.05 - k * 0.15);
+          camera.lookAt(0.0, 1.32, 0.10);
           updateLens(t, k);
         }
       };
     }
   });
 
-  // #45 (NEW) — Re-hook sang Ngày 9-10: Đèn đỉnh đầu gắt ép hốc mắt sâu hoắm + rung máy cầm tay
+  // #45 (id 46) — Re-hook sang Ngày 9-10: Đèn đỉnh đầu gắt ép hốc mắt sâu hoắm + rung máy cầm tay
   KAZ.shot({
     ...V.mkShotConfig(META72[45]),
     setup(K) {
@@ -839,7 +927,13 @@
         scene, camera,
         update(t, k) {
           lights.hemi.intensity = 0.65 - k * 0.28;
-          subj.drawFace({ eyeOpen: 0.58, pupilR: 14.5, grimace: 0.45, t });
+          subj.drawFace({
+            mood: 'tired',
+            meta: META72[45],
+            pupilR: 14.5,
+            grimace: 0.45,
+            t
+          });
           subj.applyTremor(t, 1.8);
           camera.position.set(-0.20 + k * 0.20, 1.54, 2.55 - k * 0.25);
           camera.lookAt(0, 1.42, 0.20);
@@ -849,7 +943,7 @@
     }
   });
 
-// #20 (7.0s) — Ngày 9-10 Ánh sáng top-down gắt: hốc mắt sâu hoắm như hộp sọ + grain + rung tay
+  // #46 (id 47) — Ngày 9-10 Ánh sáng top-down gắt: hốc mắt sâu hoắm như hộp sọ + grain + rung tay
   KAZ.shot({
     ...V.mkShotConfig(META72[46]),
     setup(K) {
@@ -864,7 +958,13 @@
       return {
         scene, camera,
         update(t, k) {
-          subj.drawFace({ eyeOpen: 0.58, pupilR: 15.0, grimace: 0.52, t });
+          subj.drawFace({
+            mood: 'sad',
+            meta: META72[46],
+            pupilR: 15.0,
+            grimace: 0.52,
+            t
+          });
           subj.applyTremor(t, 2.0);
           camera.position.set(0.15 - k * 0.28, 1.54, 2.35);
           camera.lookAt(0, 1.46, 0.20);
@@ -874,8 +974,7 @@
     }
   });
 
-
-// #21 (7.5s) — Ngày 10: Bác sĩ đặt cốc nước; tay run bần bật chạm mép ngoài cốc làm mặt nước gợn sóng liên hồi
+  // #47 (id 48, speaker: sujeto) — Ngày 10: Tay run bần bật chạm mép ngoài cốc nước làm mặt nước gợn sóng liên hồi
   KAZ.shot({
     ...V.mkShotConfig(META72[47]),
     setup(K) {
@@ -920,6 +1019,15 @@
           const reach = V.smooth(0.08, 0.28, k);
           const touch = k >= 0.24;
           const shake = touch ? Math.sin(t * 42) * 0.014 : 0;
+          subj.drawFace({
+            mood: k < 0.45 ? 'tired' : 'sad',
+            meta: META72[47],
+            lookX: 0.32,
+            lookY: 0.22,
+            grimace: 0.52,
+            t
+          });
+          subj.applyTremor(t, 1.9);
           // Tay phải vươn ra chạm gọn mép TRÁI bên ngoài cốc (không đâm xuyên nước)
           subj.parts.armR.scale.y = 1.15;
           subj.parts.armR.rotation.x = -0.30 - reach * 0.72 + shake * 2.5;
@@ -930,7 +1038,6 @@
             r.scale.setScalar(0.5 + p * 2.4);
             r.material.opacity = touch ? (1 - p) * 0.85 : 0.15;
           });
-          subj.drawFace({ eyeOpen: 0.56, lookX: 0.35, lookY: 0.25, grimace: 0.6, t });
           camera.position.set(0.58 - k * 0.20, 1.54, 2.24 - k * 0.14);
           camera.lookAt(-0.10, 1.24, 0.05);
           updateLens(t, k);
@@ -939,8 +1046,7 @@
     }
   });
 
-
-// #22 (6.5s) — Ngày 10: Cận cảnh cơ hàm cứng đờ, môi khô nứt cố cất lời không thành tiếng
+  // #48 (id 49, speaker: sujeto) — Ngày 10: Cận cảnh cơ hàm cứng đờ, môi khô nứt cố gắng cất lời
   KAZ.shot({
     ...V.mkShotConfig(META72[48]),
     setup(K) {
@@ -955,10 +1061,15 @@
       return {
         scene, camera,
         update(t, k) {
-          // Cằm & môi giật cứng nhỏ nhưng không mở rộng nói được
-          const strain = Math.abs(Math.sin(t * 14)) * 0.08;
-          subj.drawFace({ eyeOpen: 0.50, mouthOpen: 0.08 + strain, grimace: 0.72, t });
+          subj.drawFace({
+            mood: 'sad',
+            meta: META72[48],
+            eyeOpen: 0.50,
+            grimace: 0.72,
+            t
+          });
           subj.applyTremor(t, 2.2);
+          subj.parts.head.rotation.x = Math.sin(t * 24) * 0.012;
           camera.position.set(0.08, 1.52, 2.35 - k * 0.10);
           camera.lookAt(0, 1.44, 0.20);
           updateLens(t, k);
@@ -967,8 +1078,7 @@
     }
   });
 
-
-  // #49 (NEW) — Bài test vẽ vòng tròn trên giấy trắng: tay run rẩy vẽ nét gấp khúc không khép nổi vòng
+  // #49 (id 50) — Bài test vẽ vòng tròn trên giấy trắng: tay run rẩy vẽ nét gấp khúc không khép nổi vòng
   KAZ.shot({
     ...V.mkShotConfig(META72[49]),
     setup(K) {
@@ -995,6 +1105,9 @@
       return {
         scene, camera,
         update(t, k) {
+          subj.drawFace({ mood: 'tired', meta: META72[49], lookY: 0.65, t });
+          subj.applyTremor(t, 2.0);
+
           const prog = V.clamp01(k * 1.05);
           ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 512, 512);
           ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4; ctx.setLineDash([10, 10]);
