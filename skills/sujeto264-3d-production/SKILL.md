@@ -12,6 +12,7 @@ description: Quy trình sản xuất chuẩn Kênh 3 @Sujeto264 Cel-3D (8–20 p
 - **Quy trình chuẩn đầy đủ (`A → B → C → D → E`, hành văn, SFX, EDSA, 7 bước):** [`../../references/QUY-TRINH-SAN-XUAT.md`](../../references/QUY-TRINH-SAN-XUAT.md)
 - **Định danh kênh & Lịch sử các tập đã xuất bản:** [`../../references/CHANNEL.md`](../../references/CHANNEL.md)
 - **Lộ trình 15 tập & phân tích đối thủ / từ khóa / bình luận:** [`../../references/roadmap-15-episodes.md`](../../references/roadmap-15-episodes.md)
+- **Ngôn ngữ góc máy & Đạo diễn khung hình 3D (từ `AustinZ21/cinematic-skills`):** [`../../references/camera-language-cinematic.md`](../../references/camera-language-cinematic.md)
 - **Bộ mẫu chạy thực tế mới nhất (`Tập 01 v5 — 72 cảnh, 10:45`):** [`../../templates/ep01-v5-reference/`](../../templates/ep01-v5-reference/) (`build_shots.py`, `part1/2_script.json`, `seo-youtube.json`, `sfx_cues.json`, `src_helpers.js`, `src_hook.js`, `src_act1/2/3.js`).
 
 ## 2. Quy trình 7 bước làm tập tiếp theo (`8–20 phút`, chuẩn `72` cảnh)
@@ -36,6 +37,7 @@ description: Quy trình sản xuất chuẩn Kênh 3 @Sujeto264 Cel-3D (8–20 p
    - Tái sử dụng mẫu `src_helpers.js`, `src_hook.js`, `src_act1/2/3.js` trong [`../../templates/ep01-v5-reference/`](../../templates/ep01-v5-reference/); bảo đảm hàm thuần `update(t, k)`, `K.rng(seed)`, tắt hoàn toàn thanh tiến độ đầu khung (`chapterBar: null`), không xuyên bàn, tay chạm đúng mép ngoài đạo cụ.
    - **Chống nhấp nháy sàn & lát cắt X-Ray `y=0`:** Truyền `grass: floorHex` trong `labOutdoor`, bỏ khối sàn `y = -0.12` đồng phẳng, và bật `pitchBlack: true` cho cảnh không gian tối / X-Ray để ẩn mặt phẳng `400×400`.
    - **Nhép miệng 1:1 & Biểu cảm 11 mood:** Xuất `speaker`, `emotion`, `lip` (`lip_visemes` `15fps`) trong `META72` -> `subj.drawFace({ meta, ... })` (11 sắc thái + 4 khẩu hình) và `V.syncDoc(doc, meta, t)` cho mọi cảnh thoại `doctora` (đặt góc máy 3/4 thấy rõ mặt bác sĩ).
+   - **Góc máy điện ảnh (`camera-language-cinematic.md`):** Tối đa `1` chuyển động máy chính/shot có điểm đầu–dừng qua `smooth(a, b, k)`; xen kẽ cảnh `Static` khi thoại bận rộn; giữ trục `180°` đối thoại & thiết lập cảnh rộng có vật tham chiếu tỷ lệ trước khi cắt cận.
 5. **Chụp & Soi 72 ảnh tĩnh 1080p trước render:**
    ```powershell
    python "$ep/build_shots.py"; if ($LASTEXITCODE -ne 0) { exit 1 }

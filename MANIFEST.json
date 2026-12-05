@@ -2,9 +2,9 @@
   "plugin": "sujeto264-3d-knowledge",
   "version": "1.0.0",
   "repository": "https://github.com/khanhnn09/sujeto264-3d-knowledge",
-  "updated_utc": "2026-12-04T11:13:24Z",
-  "file_count": 19,
-  "total_kb": 305.48,
+  "updated_utc": "2026-12-05T01:58:52Z",
+  "file_count": 20,
+  "total_kb": 315.0,
   "files": [
     {
       "path": ".gitignore",
@@ -20,6 +20,11 @@
       "path": "README.md",
       "bytes": 3120,
       "sha256": "22f0b282dc183e9a55213eebeb40bec556e187a7f57199eff4ca0768e6f2aa48"
+    },
+    {
+      "path": "references/camera-language-cinematic.md",
+      "bytes": 8677,
+      "sha256": "818f171648dec804f78b96cd984a4cda6780e4ba2884b9b67f6781425f69f5ab"
     },
     {
       "path": "references/CHANNEL.md",
@@ -38,8 +43,8 @@
     },
     {
       "path": "rules/AGENTS.md",
-      "bytes": 4127,
-      "sha256": "1b345e2ecda435ff63332201e1b6187f04234137d44e7ef9ae367f9709980b81"
+      "bytes": 4662,
+      "sha256": "607337df5e1c8b04cf07bbebafb44100f1443534f0f7d03e4abe8fd9b5b42003"
     },
     {
       "path": "scripts/sync_knowledge.py",
@@ -48,8 +53,8 @@
     },
     {
       "path": "skills/sujeto264-3d-production/SKILL.md",
-      "bytes": 7296,
-      "sha256": "c6a7f2ef3273c6431fa3fd24284be4e45746890e6612a2c030771c5ffe2de780"
+      "bytes": 7830,
+      "sha256": "3defac66183c63311c5d4a39435257125bbc3a4ac6b5fc7e2d28cc2c2c2c5297"
     },
     {
       "path": "templates/ep01-v5-reference/build_shots.py",
