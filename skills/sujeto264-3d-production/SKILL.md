@@ -38,13 +38,13 @@ description: Quy trình sản xuất chuẩn Kênh 3 @Sujeto264 Cel-3D (8–20 p
    - **Chống nhấp nháy sàn & lát cắt X-Ray `y=0`:** Truyền `grass: floorHex` trong `labOutdoor`, bỏ khối sàn `y = -0.12` đồng phẳng, và bật `pitchBlack: true` cho cảnh không gian tối / X-Ray để ẩn mặt phẳng `400×400`.
    - **Nhép miệng 1:1 & Biểu cảm 11 mood:** Xuất `speaker`, `emotion`, `lip` (`lip_visemes` `15fps`) trong `META72` -> `subj.drawFace({ meta, ... })` (11 sắc thái + 4 khẩu hình) và `V.syncDoc(doc, meta, t)` cho mọi cảnh thoại `doctora` (đặt góc máy 3/4 thấy rõ mặt bác sĩ).
    - **Góc máy điện ảnh (`camera-language-cinematic.md`):** Tối đa `1` chuyển động máy chính/shot có điểm đầu–dừng qua `smooth(a, b, k)`; xen kẽ cảnh `Static` khi thoại bận rộn; giữ trục `180°` đối thoại & thiết lập cảnh rộng có vật tham chiếu tỷ lệ trước khi cắt cận.
-5. **Chụp & Soi 72 ảnh tĩnh 1080p trước render:**
+5. **QA Tầng 1 Tiền-Render Playwright & Soi 72 ảnh tĩnh 1080p trước render:**
    ```powershell
    python "$ep/build_shots.py"; if ($LASTEXITCODE -ne 0) { exit 1 }
-   node production/video-3d-claude/studio/render.js $ep --stills --at 0.55; if ($LASTEXITCODE -ne 0) { exit 1 }
+   node production/video-3d-claude/studio/tools/qa_webgl_precheck.js $ep --expect-no-cbar --write-stills --strip-shots auto; if ($LASTEXITCODE -ne 0) { exit 1 }
    python .agents/plugins/youtube-3d-studio/skills/youtube-3d-production-pipeline/scripts/make_stills_sheets.py --project $ep --expected-shots 72 --prefix review; if ($LASTEXITCODE -ne 0) { exit 1 }
    ```
-   - Mở tất cả `review_sheet_1..3.jpg` và các cảnh trọng điểm bằng `read_file`, sửa sạch mọi lỗi trước khi chạy GPU render.
+   - Kiểm tra `$ep/qa_precheck/report.json` (`passed: true`, `0` lỗi console/WebGL/HUD), rồi mở tất cả `review_sheet_1..3.jpg` lẫn `qa_precheck/strip_sheet_*.jpg` bằng `read_file`, sửa sạch mọi lỗi trước khi chạy GPU render.
 6. **Render Full HD `1920×1080@30fps` (tuần tự 1 GPU) & Xuất `-vi.srt` (Video Code):**
    ```powershell
    node production/video-3d-claude/studio/render.js $ep --audio "$ep/voice_sfx.mp3" --out <slug>.mp4; if ($LASTEXITCODE -ne 0) { exit 1 }

@@ -106,10 +106,10 @@ Mọi tập video đều vận hành theo khung **"Chuỗi nhân quả không kh
 2. **Dựng timeline & Âm thanh nền / Voice:** Chạy `python <du-an>/build_cine_audio.py` tạo `timeline.json` (30fps tròn) và `ambient_sfx.mp3` chuẩn `-16 LUFS` (hoặc chạy quy trình `IndexTTS` + `qa_voice.py` khi chốt lồng tiếng).
 3. **Lập trình cảnh 3D (`src_helpers.js`, `src_hook.js`, `src_act1.js`, `src_act2.js`):** Mọi `update(t, k)` phải thuần túy theo `t` và `k`, **cấm `Math.random`** (bắt buộc dùng `K.rng(seed)`), **cấm cộng dồn biến trạng thái qua frame**.
 4. **Biên dịch & Kiểm tra Node VM (`build_shots.py`):** Chạy `python <du-an>/build_shots.py` đảm bảo đủ số shot, `EP01V2_VM_PASS=True`, 0 lỗi NaN, 0 thương hiệu cấm (`Starlink`, `SpaceX`, `Google`, `Boeing`, `Airbus`).
-5. **Soát 100% ảnh tĩnh 1080p trước khi render video:**
-   - Chụp ảnh giữa từng shot: `node production/video-3d-claude/studio/render.js <du-an> --stills --at 0.55`
+5. **QA Tầng 1 Tiền-Render Playwright & Soát 100% ảnh tĩnh 1080p trước khi render video:**
+   - Chạy kiểm tra WebGL/DOM đa mốc thời gian + xuất ảnh giữa shot: `node production/video-3d-claude/studio/tools/qa_webgl_precheck.js <du-an> --expect-no-cbar --write-stills --strip-shots auto`
    - Ghép contact sheet: `python .agents/plugins/youtube-3d-studio/skills/youtube-3d-production-pipeline/scripts/make_stills_sheets.py --project <du-an> --expected-shots <N> --prefix review`
-   - Mở `review_sheet_*.jpg` và các shot trọng điểm bằng `read_file` kiểm tra lỗi cắt đầu, dính bàn, che bảng tên `S-264`, tràn chữ.
+   - Kiểm tra `qa_precheck/report.json` (`passed: true`, 0 lỗi WebGL/console/HUD), mở toàn bộ `review_sheet_*.jpg` và `qa_precheck/strip_sheet_*.jpg` bằng `read_file` kiểm tra lỗi cắt đầu, dính bàn, che bảng tên `S-264`, tràn chữ, nhép miệng.
 6. **Render Full HD `1920×1080@30fps` (tuần tự 1 tiến trình GPU):**
    - Lệnh PowerShell nối bằng `; if ($LASTEXITCODE -ne 0) { exit 1 }` (**cấm dùng `&&`**).
    - Truyền tên file trần cho `--out` (ví dụ `--out tap-01-11-dias-sin-dormir.mp4`).

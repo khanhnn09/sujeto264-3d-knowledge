@@ -2,9 +2,9 @@
   "plugin": "sujeto264-3d-knowledge",
   "version": "1.0.0",
   "repository": "https://github.com/khanhnn09/sujeto264-3d-knowledge",
-  "updated_utc": "2026-12-05T01:58:52Z",
+  "updated_utc": "2026-12-05T05:14:31Z",
   "file_count": 20,
-  "total_kb": 315.0,
+  "total_kb": 317.19,
   "files": [
     {
       "path": ".gitignore",
@@ -28,13 +28,13 @@
     },
     {
       "path": "references/CHANNEL.md",
-      "bytes": 10136,
-      "sha256": "953fe34ce8ae065f6027bf83752437b47e83ca7f2b2f51cc278c0b0c9c6d1d90"
+      "bytes": 11633,
+      "sha256": "bce15cfdd49d1fdac4ebc7862f886e9d4a408b2de6ea5c392d999fc488a79861"
     },
     {
       "path": "references/QUY-TRINH-SAN-XUAT.md",
-      "bytes": 13412,
-      "sha256": "239df67a5de14033f1fbfefe5c1171e4432d12d9e9b720f51c8389dd8b30dc62"
+      "bytes": 13659,
+      "sha256": "eb1fdf67dc702af0ed4f395254717bace52c98b90beaee417aaa86229f5cd91a"
     },
     {
       "path": "references/roadmap-15-episodes.md",
@@ -43,8 +43,8 @@
     },
     {
       "path": "rules/AGENTS.md",
-      "bytes": 4662,
-      "sha256": "607337df5e1c8b04cf07bbebafb44100f1443534f0f7d03e4abe8fd9b5b42003"
+      "bytes": 4988,
+      "sha256": "fc4846d0756ba915b01fb88ed6d4ad81c06b64d843d508bbefbb987126813aa8"
     },
     {
       "path": "scripts/sync_knowledge.py",
@@ -53,8 +53,8 @@
     },
     {
       "path": "skills/sujeto264-3d-production/SKILL.md",
-      "bytes": 7830,
-      "sha256": "3defac66183c63311c5d4a39435257125bbc3a4ac6b5fc7e2d28cc2c2c2c5297"
+      "bytes": 8009,
+      "sha256": "6313de21eff88188bacc460df56d1e3b70493b51db3d8310e20ca3c6ede2d8ea"
     },
     {
       "path": "templates/ep01-v5-reference/build_shots.py",
